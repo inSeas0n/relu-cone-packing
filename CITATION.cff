@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this software, formal proofs, or benchmark datasets, please cite this work."
+title: "ReLU-Cone: Asymmetric One-Sided and (a,b)-Avoiding Spherical Packing for Sparse Autoencoders, MoE Routers, and Superposition Capacity"
+version: 1.0.0
+date-released: "2026-12-15"
+type: software
+authors:
+  - family-names: Endres
+    given-names: Jordan D.
+    email: jdendres93@gmail.com
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/relu-cone-packing"
+url: "https://jordanendres.com"
+license:
+  - MIT
+  - CC0-1.0
+  - CC-BY-4.0
+keywords:
+  - spherical codes
+  - asymmetric packing
+  - "(a,b)-avoiding spherical codes"
+  - Delsarte linear programming bound
+  - sparse autoencoders
+  - JumpReLU
+  - mixture of experts
+  - superposition
+  - Lean 4
+  - AVX-512
+  - CUDA
+abstract: >-
+  ReLU-Cone closes the mathematical gap between symmetric Welch/Gerzon line packing and
+  asymmetric one-sided / (a,b)-avoiding spherical packing for non-negative sparse neural layers
+  (JumpReLU/BatchTopK/TopK Sparse Autoencoders, noisy Hopfield/SDM associative memory, and
+  overcomplete Top-k Mixture-of-Experts routers). The repository ships pure Init-only Lean 4.37.0
+  theorems with failing negative controls, Z3/SymPy arXiv:2611.08709 Sylvester and quadrature
+  certificates, a zero-dependency header-only C++20 AVX-512/AVX2/scalar engine with nanobind
+  bindings, zero-header sm_89 CUDA NVRTC tiled Gram repulsion and fused encoder kernels, and
+  sealed blind-holdout benchmarks with tempered covariance-warped initialization (SigmaCone-Init),
+  trainable asymmetric coherence regularization (AsymCone-Reg), and Sinkhorn/bias-calibrated
+  anisotropic MoE routing.

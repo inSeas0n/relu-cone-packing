@@ -1,0 +1,41 @@
+{
+  "title": "ReLU-Cone: Asymmetric One-Sided and (a,b)-Avoiding Spherical Packing for Sparse Autoencoders, MoE Routers, and Superposition Capacity",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-15",
+  "description": "Formally verified asymmetric one-sided and (a,b)-avoiding spherical packing framework combining Init-only Lean 4.37.0 proofs and failing negative controls, Z3/SymPy arXiv:2611.08709 Levenshtein-type LP certificates, header-only C++20 AVX-512/AVX2/scalar Riemannian packing and sparse-encoding kernels with nanobind bindings, zero-header sm_89 CUDA NVRTC tiled Gram repulsion and fused JumpReLU/BatchTopK kernels, and sealed blind-holdout benchmarks across controlled k-sparse superposition, real LLM Sparse Autoencoders (Qwen2.5 and SmolLM2), and overcomplete Top-k MoE routers.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "spherical codes",
+    "asymmetric packing",
+    "(a,b)-avoiding spherical codes",
+    "Delsarte linear programming bound",
+    "sparse autoencoders",
+    "JumpReLU",
+    "mixture of experts",
+    "superposition",
+    "Lean 4",
+    "AVX-512",
+    "CUDA"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/relu-cone-packing",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Hybrid licensing: MIT for code, CC0-1.0 for proofs/datasets/witnesses, CC-BY-4.0 for technical monograph. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind."
+}

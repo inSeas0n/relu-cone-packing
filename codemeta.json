@@ -1,0 +1,45 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "relu-cone-packing",
+  "version": "1.0.0",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "description": "Formally verified asymmetric one-sided and (a,b)-avoiding spherical packing framework for Sparse Autoencoders, MoE routers, and superposition capacity, with Init-only Lean 4.37.0 proofs, Z3/SymPy arXiv:2611.08709 certificates, C++20 AVX-512/AVX2/scalar kernels, zero-header sm_89 CUDA NVRTC kernels, and sealed blind-holdout LLM benchmarks.",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "codeRepository": "https://github.com/inSeas0n/relu-cone-packing",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "programmingLanguage": [
+    "Python",
+    "C++",
+    "CUDA",
+    "Lean 4"
+  ],
+  "keywords": [
+    "spherical codes",
+    "asymmetric packing",
+    "(a,b)-avoiding spherical codes",
+    "Delsarte linear programming bound",
+    "sparse autoencoders",
+    "JumpReLU",
+    "mixture of experts",
+    "superposition",
+    "Lean 4",
+    "AVX-512",
+    "CUDA"
+  ]
+}

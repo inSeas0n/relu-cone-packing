@@ -1,0 +1,117 @@
+{
+  "status": "PASS",
+  "arch": "compute_89",
+  "ptx_bytes": 54421,
+  "static_audit": {
+    "path": "C:\\Antigravity\\relu-cone-packing\\cuda\\relu_cone_sm89.cu",
+    "bytes": 9189,
+    "include_count": 0,
+    "missing_kernels": [],
+    "ok": true
+  },
+  "parity_100k": {
+    "passed": true,
+    "n_vec": 100000,
+    "n_lat": 64,
+    "d": 37,
+    "jumprelu_max_err_vs_avx512": 2.384185791015625e-07,
+    "jumprelu_max_err_vs_scalar": 0.0,
+    "jumprelu_mask_mismatches_vs_avx512": 0,
+    "jumprelu_mask_mismatches_vs_scalar": 0,
+    "batchtopk_max_err_vs_avx512": 1.7881393432617188e-07,
+    "batchtopk_mask_mismatches_vs_avx512": 0,
+    "grad_parity": {
+      "n256_d32": {
+        "max_err_vs_avx512": 3.450550138950348e-07,
+        "max_err_vs_scalar": 2.384185791015625e-07
+      },
+      "n256_d63": {
+        "max_err_vs_avx512": 2.3096799850463867e-07,
+        "max_err_vs_scalar": 2.086162567138672e-07
+      },
+      "n256_d128": {
+        "max_err_vs_avx512": 1.2665987014770508e-07,
+        "max_err_vs_scalar": 8.195638656616211e-08
+      }
+    }
+  },
+  "benchmarks": {
+    "tiled_gram_grad": [
+      {
+        "n": 4096,
+        "d": 128,
+        "median_ms": 76.104,
+        "effective_gflops": 225.74,
+        "tiled_vram_mib": 4.0,
+        "avoided_dense_gram_mib": 64.0,
+        "vram_reduction_x": 16.0
+      },
+      {
+        "n": 8192,
+        "d": 128,
+        "median_ms": 301.813,
+        "effective_gflops": 227.69,
+        "tiled_vram_mib": 8.0,
+        "avoided_dense_gram_mib": 256.0,
+        "vram_reduction_x": 32.0
+      },
+      {
+        "n": 16384,
+        "d": 128,
+        "median_ms": 1209.494,
+        "effective_gflops": 227.27,
+        "tiled_vram_mib": 16.0,
+        "avoided_dense_gram_mib": 1024.0,
+        "vram_reduction_x": 64.0
+      },
+      {
+        "n": 32768,
+        "d": 128,
+        "median_ms": 4843.65,
+        "effective_gflops": 227.0,
+        "tiled_vram_mib": 32.0,
+        "avoided_dense_gram_mib": 4096.0,
+        "vram_reduction_x": 128.0
+      },
+      {
+        "n": 8192,
+        "d": 512,
+        "median_ms": 1668.724,
+        "effective_gflops": 164.72,
+        "tiled_vram_mib": 32.0,
+        "avoided_dense_gram_mib": 256.0,
+        "vram_reduction_x": 8.0
+      }
+    ],
+    "fused_sparse_encode": [
+      {
+        "n_vec": 2048,
+        "n_lat": 2048,
+        "d": 128,
+        "jumprelu_sm89_ms": 10.388,
+        "batchtopk_sm89_ms": 9.162,
+        "avx512_cpu_ms": 16.596,
+        "sm89_vs_avx512_speedup": 1.6
+      },
+      {
+        "n_vec": 2048,
+        "n_lat": 8192,
+        "d": 128,
+        "jumprelu_sm89_ms": 36.116,
+        "batchtopk_sm89_ms": 36.635,
+        "avx512_cpu_ms": null,
+        "sm89_vs_avx512_speedup": null
+      },
+      {
+        "n_vec": 1024,
+        "n_lat": 16384,
+        "d": 256,
+        "jumprelu_sm89_ms": 62.697,
+        "batchtopk_sm89_ms": 64.798,
+        "avx512_cpu_ms": null,
+        "sm89_vs_avx512_speedup": null
+      }
+    ]
+  },
+  "wall_sec": 38.65
+}

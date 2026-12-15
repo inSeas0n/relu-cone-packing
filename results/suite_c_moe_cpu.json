@@ -1,0 +1,2878 @@
+{
+  "suite": "Suite_C_MoE_Router",
+  "mode": "cpu",
+  "cuda_visible_devices": "-1",
+  "isotropic_sweeps": {
+    "iso_d64_E128_top1": {
+      "n_experts": 128,
+      "d": 64,
+      "top_k": 1,
+      "train_eff_rank": 63.999602041243406,
+      "train_top16_var_pct": 25.118643605763836,
+      "modes": {
+        "random": {
+          "router_s_plus_mean": 0.43708356799086023,
+          "mean_top1_margin_mean": 0.040728034530201455,
+          "norm_load_entropy_mean": 0.9958741887708561,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.6000000000000003,
+          "stability_015_mean": 0.798,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.44948982787674147,
+              "router_s_minus": 0.4746842204758336,
+              "router_p999_s_plus": 0.38481775518002115,
+              "mean_top1_margin": 0.040942478457513205,
+              "mean_top2_margin": 0.023089457490640123,
+              "norm_load_entropy": 0.9954476433321829,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.536,
+              "routing_stability": {
+                "sigma_0.05": 0.9275,
+                "sigma_0.15": 0.804,
+                "sigma_0.25": 0.67975
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.4072433278601057,
+              "router_s_minus": 0.4650024774741486,
+              "router_p999_s_plus": 0.37062187812621356,
+              "mean_top1_margin": 0.040719805631881205,
+              "mean_top2_margin": 0.023080978171882937,
+              "norm_load_entropy": 0.9955958413090419,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.824,
+              "routing_stability": {
+                "sigma_0.05": 0.92575,
+                "sigma_0.15": 0.79675,
+                "sigma_0.25": 0.66975
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.4545175482357336,
+              "router_s_minus": 0.4403354849866735,
+              "router_p999_s_plus": 0.3447527871562066,
+              "mean_top1_margin": 0.04052181950120994,
+              "mean_top2_margin": 0.023302544354014722,
+              "norm_load_entropy": 0.9965790816713433,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.44,
+              "routing_stability": {
+                "sigma_0.05": 0.92525,
+                "sigma_0.15": 0.79325,
+                "sigma_0.25": 0.6765
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "orthogonal_hash": {
+          "router_s_plus_mean": 0.4432412082852544,
+          "mean_top1_margin_mean": 0.04190059296341059,
+          "norm_load_entropy_mean": 0.9961870573800526,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.632,
+          "stability_015_mean": 0.7963333333333334,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.47865234668377565,
+              "router_s_minus": 0.40996921568186223,
+              "router_p999_s_plus": 0.36751686742968115,
+              "mean_top1_margin": 0.04163711865389556,
+              "mean_top2_margin": 0.0235639833532347,
+              "norm_load_entropy": 0.9960268431446887,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.568,
+              "routing_stability": {
+                "sigma_0.05": 0.93025,
+                "sigma_0.15": 0.80125,
+                "sigma_0.25": 0.66775
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.43862700710245484,
+              "router_s_minus": 0.3966029854517818,
+              "router_p999_s_plus": 0.37931594074188324,
+              "mean_top1_margin": 0.04278537106935781,
+              "mean_top2_margin": 0.023607051776528963,
+              "norm_load_entropy": 0.9959402535234376,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.696,
+              "routing_stability": {
+                "sigma_0.05": 0.93375,
+                "sigma_0.15": 0.792,
+                "sigma_0.25": 0.6915
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.41244427106953263,
+              "router_s_minus": 0.4358247515279258,
+              "router_p999_s_plus": 0.34866833454610097,
+              "mean_top1_margin": 0.04127928916697839,
+              "mean_top2_margin": 0.024270916045162672,
+              "norm_load_entropy": 0.9965940754720317,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.632,
+              "routing_stability": {
+                "sigma_0.05": 0.9245,
+                "sigma_0.15": 0.79575,
+                "sigma_0.25": 0.67075
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sym_welch": {
+          "router_s_plus_mean": 0.11199987151697388,
+          "mean_top1_margin_mean": 0.042333781341236415,
+          "norm_load_entropy_mean": 0.9961107688411318,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.6000000000000003,
+          "stability_015_mean": 0.7973333333333333,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.11239397490408111,
+              "router_s_minus": 0.11080045261491724,
+              "router_p999_s_plus": 0.1087791613288966,
+              "mean_top1_margin": 0.042439307051421134,
+              "mean_top2_margin": 0.02408922314594851,
+              "norm_load_entropy": 0.9956222117240227,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.93025,
+                "sigma_0.15": 0.78575,
+                "sigma_0.25": 0.684
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.11142531458951321,
+              "router_s_minus": 0.11185512490031377,
+              "router_p999_s_plus": 0.10877317203504056,
+              "mean_top1_margin": 0.04189651075048442,
+              "mean_top2_margin": 0.02467316574303422,
+              "norm_load_entropy": 0.9962772605659725,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.568,
+              "routing_stability": {
+                "sigma_0.05": 0.92225,
+                "sigma_0.15": 0.802,
+                "sigma_0.25": 0.68675
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.11218032505732736,
+              "router_s_minus": 0.11138166698688037,
+              "router_p999_s_plus": 0.1086657301553254,
+              "mean_top1_margin": 0.0426655262218037,
+              "mean_top2_margin": 0.02406946399516044,
+              "norm_load_entropy": 0.9964328342334,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.568,
+              "routing_stability": {
+                "sigma_0.05": 0.92975,
+                "sigma_0.15": 0.80425,
+                "sigma_0.25": 0.67825
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided": {
+          "router_s_plus_mean": 1.071673170261289e-11,
+          "mean_top1_margin_mean": 0.04374798411840389,
+          "norm_load_entropy_mean": 0.9966744656237053,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.5573333333333335,
+          "stability_015_mean": 0.798,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 1.763478013391807e-11,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 8.625556257107644e-12,
+              "mean_top1_margin": 0.043517282328349206,
+              "mean_top2_margin": 0.024540378693713845,
+              "norm_load_entropy": 0.996897366003069,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.504,
+              "routing_stability": {
+                "sigma_0.05": 0.92925,
+                "sigma_0.15": 0.79525,
+                "sigma_0.25": 0.69425
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 8.737460984727929e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 4.356220829883903e-12,
+              "mean_top1_margin": 0.04314051136151994,
+              "mean_top2_margin": 0.024862116417026056,
+              "norm_load_entropy": 0.9960490334857058,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.696,
+              "routing_stability": {
+                "sigma_0.05": 0.93025,
+                "sigma_0.15": 0.79925,
+                "sigma_0.25": 0.69475
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 5.777953989192673e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 2.4433177552862286e-12,
+              "mean_top1_margin": 0.04458615866534251,
+              "mean_top2_margin": 0.024009185753464293,
+              "norm_load_entropy": 0.9970769973823411,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.472,
+              "routing_stability": {
+                "sigma_0.05": 0.929,
+                "sigma_0.15": 0.7995,
+                "sigma_0.25": 0.68125
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided_sinkhorn_bias": {
+          "router_s_plus_mean": 1.071673170261289e-11,
+          "mean_top1_margin_mean": 0.04402653831891553,
+          "norm_load_entropy_mean": 0.9928600676809795,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.728,
+          "stability_015_mean": 0.7931666666666667,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 1.763478013391807e-11,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 8.625556257107644e-12,
+              "mean_top1_margin": 0.04377031322697355,
+              "mean_top2_margin": 0.02439280319978788,
+              "norm_load_entropy": 0.9926369047611605,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.632,
+              "routing_stability": {
+                "sigma_0.05": 0.92175,
+                "sigma_0.15": 0.79175,
+                "sigma_0.25": 0.69175
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 8.737460984727929e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 4.356220829883903e-12,
+              "mean_top1_margin": 0.043409420079867984,
+              "mean_top2_margin": 0.024395850461412898,
+              "norm_load_entropy": 0.9931924150861584,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.728,
+              "routing_stability": {
+                "sigma_0.05": 0.932,
+                "sigma_0.15": 0.79775,
+                "sigma_0.25": 0.69625
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 5.777953989192673e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 2.4433177552862286e-12,
+              "mean_top1_margin": 0.044899881649905056,
+              "mean_top2_margin": 0.024298781403704457,
+              "norm_load_entropy": 0.9927508831956194,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.824,
+              "routing_stability": {
+                "sigma_0.05": 0.927,
+                "sigma_0.15": 0.79,
+                "sigma_0.25": 0.6855
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_uncal": {
+          "router_s_plus_mean": 0.0007204947304736068,
+          "mean_top1_margin_mean": 0.043747881425193307,
+          "norm_load_entropy_mean": 0.9966362088357811,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.5573333333333335,
+          "stability_015_mean": 0.7975833333333333,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.0007136863700014021,
+              "router_s_minus": 1.0000000000000004,
+              "router_p999_s_plus": 0.0006602476554176793,
+              "mean_top1_margin": 0.04352034093611804,
+              "mean_top2_margin": 0.024543121328289296,
+              "norm_load_entropy": 0.9968327114850166,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.504,
+              "routing_stability": {
+                "sigma_0.05": 0.92875,
+                "sigma_0.15": 0.79475,
+                "sigma_0.25": 0.69425
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.0007403407107535318,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.000662605452020961,
+              "mean_top1_margin": 0.04313943158374188,
+              "mean_top2_margin": 0.024860197954969368,
+              "norm_load_entropy": 0.9960359598824817,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.696,
+              "routing_stability": {
+                "sigma_0.05": 0.92975,
+                "sigma_0.15": 0.79825,
+                "sigma_0.25": 0.69375
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.0007074571106658864,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.0006232681841626915,
+              "mean_top1_margin": 0.044583871755719984,
+              "mean_top2_margin": 0.024010505070572122,
+              "norm_load_entropy": 0.9970399551398447,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.472,
+              "routing_stability": {
+                "sigma_0.05": 0.928,
+                "sigma_0.15": 0.79975,
+                "sigma_0.25": 0.68075
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_sinkhorn_bias": {
+          "router_s_plus_mean": 0.0007204947304736068,
+          "mean_top1_margin_mean": 0.044052009343653366,
+          "norm_load_entropy_mean": 0.9927156006776691,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.7919999999999998,
+          "stability_015_mean": 0.7973333333333333,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.0007136863700014021,
+              "router_s_minus": 1.0000000000000004,
+              "router_p999_s_plus": 0.0006602476554176793,
+              "mean_top1_margin": 0.043816130249082194,
+              "mean_top2_margin": 0.024356460911529258,
+              "norm_load_entropy": 0.9923620602187334,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.728,
+              "routing_stability": {
+                "sigma_0.05": 0.92675,
+                "sigma_0.15": 0.79375,
+                "sigma_0.25": 0.693
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.0007403407107535318,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.000662605452020961,
+              "mean_top1_margin": 0.04345672359552584,
+              "mean_top2_margin": 0.024422207906549347,
+              "norm_load_entropy": 0.9929954509169324,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.76,
+              "routing_stability": {
+                "sigma_0.05": 0.932,
+                "sigma_0.15": 0.80375,
+                "sigma_0.25": 0.69775
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.0007074571106658864,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.0006232681841626915,
+              "mean_top1_margin": 0.04488317418635207,
+              "mean_top2_margin": 0.024256951038023472,
+              "norm_load_entropy": 0.9927892908973416,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.888,
+              "routing_stability": {
+                "sigma_0.05": 0.9235,
+                "sigma_0.15": 0.7945,
+                "sigma_0.25": 0.6875
+              },
+              "seed": 2
+            }
+          ]
+        }
+      }
+    },
+    "iso_d128_E256_top1": {
+      "n_experts": 256,
+      "d": 128,
+      "top_k": 1,
+      "train_eff_rank": 127.99925604633742,
+      "train_top16_var_pct": 12.571074266786226,
+      "modes": {
+        "random": {
+          "router_s_plus_mean": 0.34676555942364223,
+          "mean_top1_margin_mean": 0.027294757736164216,
+          "norm_load_entropy_mean": 0.9939651973229046,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.728,
+          "stability_015_mean": 0.7791666666666668,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.35160926613910615,
+              "router_s_minus": 0.3263350119352688,
+              "router_p999_s_plus": 0.27287154181496276,
+              "mean_top1_margin": 0.02727755338560043,
+              "mean_top2_margin": 0.015471885882984156,
+              "norm_load_entropy": 0.9939374624865484,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.792,
+              "routing_stability": {
+                "sigma_0.05": 0.9205,
+                "sigma_0.15": 0.769,
+                "sigma_0.25": 0.64475
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.3594447564466717,
+              "router_s_minus": 0.3892430951806485,
+              "router_p999_s_plus": 0.27140611070059706,
+              "mean_top1_margin": 0.027114268121519982,
+              "mean_top2_margin": 0.014933550772739619,
+              "norm_load_entropy": 0.9936427989571487,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.728,
+              "routing_stability": {
+                "sigma_0.05": 0.92775,
+                "sigma_0.15": 0.7845,
+                "sigma_0.25": 0.65025
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.32924265568514893,
+              "router_s_minus": 0.3256336213194699,
+              "router_p999_s_plus": 0.2683980611434966,
+              "mean_top1_margin": 0.027492451701372246,
+              "mean_top2_margin": 0.01557642532380131,
+              "norm_load_entropy": 0.9943153305250165,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.9225,
+                "sigma_0.15": 0.784,
+                "sigma_0.25": 0.6535
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "orthogonal_hash": {
+          "router_s_plus_mean": 0.35560654309673617,
+          "mean_top1_margin_mean": 0.027760718521677025,
+          "norm_load_entropy_mean": 0.9945662396380673,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.7066666666666668,
+          "stability_015_mean": 0.7786666666666667,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.31420204944594304,
+              "router_s_minus": 0.3360606323117595,
+              "router_p999_s_plus": 0.24560352167533014,
+              "mean_top1_margin": 0.027994561089010838,
+              "mean_top2_margin": 0.015196644887353467,
+              "norm_load_entropy": 0.9949078517032811,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.921,
+                "sigma_0.15": 0.77275,
+                "sigma_0.25": 0.66825
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.38944760255475425,
+              "router_s_minus": 0.3425366096362887,
+              "router_p999_s_plus": 0.25166241560386793,
+              "mean_top1_margin": 0.027219419732228006,
+              "mean_top2_margin": 0.01569025447980413,
+              "norm_load_entropy": 0.9948079423754047,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.928,
+                "sigma_0.15": 0.77325,
+                "sigma_0.25": 0.652
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.3631699772895114,
+              "router_s_minus": 0.35770215152829105,
+              "router_p999_s_plus": 0.25284830129701213,
+              "mean_top1_margin": 0.028068174743792237,
+              "mean_top2_margin": 0.01543441950597642,
+              "norm_load_entropy": 0.9939829248355162,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.856,
+              "routing_stability": {
+                "sigma_0.05": 0.9255,
+                "sigma_0.15": 0.79,
+                "sigma_0.25": 0.661
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sym_welch": {
+          "router_s_plus_mean": 0.08377581260851859,
+          "mean_top1_margin_mean": 0.027983506894297596,
+          "norm_load_entropy_mean": 0.9940253218469054,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.8773333333333333,
+          "stability_015_mean": 0.7784999999999999,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.08317312966287858,
+              "router_s_minus": 0.08338834980423651,
+              "router_p999_s_plus": 0.07980993825389157,
+              "mean_top1_margin": 0.02819735551616218,
+              "mean_top2_margin": 0.015035643288622431,
+              "norm_load_entropy": 0.9933544954598376,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.792,
+              "routing_stability": {
+                "sigma_0.05": 0.9145,
+                "sigma_0.15": 0.77275,
+                "sigma_0.25": 0.634
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.08522417537484964,
+              "router_s_minus": 0.08287939276559728,
+              "router_p999_s_plus": 0.08006459111469123,
+              "mean_top1_margin": 0.0279188020716519,
+              "mean_top2_margin": 0.015456861244041376,
+              "norm_load_entropy": 0.9943639337955661,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.984,
+              "routing_stability": {
+                "sigma_0.05": 0.916,
+                "sigma_0.15": 0.777,
+                "sigma_0.25": 0.65325
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.0829301327878276,
+              "router_s_minus": 0.083636910033599,
+              "router_p999_s_plus": 0.08001948840596242,
+              "mean_top1_margin": 0.027834363095078713,
+              "mean_top2_margin": 0.015628635430421443,
+              "norm_load_entropy": 0.9943575362853126,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.856,
+              "routing_stability": {
+                "sigma_0.05": 0.92375,
+                "sigma_0.15": 0.78575,
+                "sigma_0.25": 0.64625
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.02840458348954354,
+          "norm_load_entropy_mean": 0.993982950575749,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.7493333333333334,
+          "stability_015_mean": 0.7824166666666666,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.028062456807756136,
+              "mean_top2_margin": 0.015819521117802913,
+              "norm_load_entropy": 0.9941453601688212,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.728,
+              "routing_stability": {
+                "sigma_0.05": 0.921,
+                "sigma_0.15": 0.78575,
+                "sigma_0.25": 0.66275
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.02879295314640167,
+              "mean_top2_margin": 0.015533295045923406,
+              "norm_load_entropy": 0.9940197066196234,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.91775,
+                "sigma_0.15": 0.7825,
+                "sigma_0.25": 0.6585
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.028358340514472825,
+              "mean_top2_margin": 0.015950070402544005,
+              "norm_load_entropy": 0.9937837849388024,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.856,
+              "routing_stability": {
+                "sigma_0.05": 0.921,
+                "sigma_0.15": 0.779,
+                "sigma_0.25": 0.65225
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided_sinkhorn_bias": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.028426818420450712,
+          "norm_load_entropy_mean": 0.9939112338034719,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.728,
+          "stability_015_mean": 0.7820833333333335,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.02804055651391575,
+              "mean_top2_margin": 0.01582785583593565,
+              "norm_load_entropy": 0.9941485373751969,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.92075,
+                "sigma_0.15": 0.78425,
+                "sigma_0.25": 0.6655
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.028844811096561656,
+              "mean_top2_margin": 0.015521895768885671,
+              "norm_load_entropy": 0.9939886007604207,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.91725,
+                "sigma_0.15": 0.78525,
+                "sigma_0.25": 0.6585
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.028395087650874735,
+              "mean_top2_margin": 0.01592426010364899,
+              "norm_load_entropy": 0.9935965632747981,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.856,
+              "routing_stability": {
+                "sigma_0.05": 0.92575,
+                "sigma_0.15": 0.77675,
+                "sigma_0.25": 0.65
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_uncal": {
+          "router_s_plus_mean": 0.0006071446973194692,
+          "mean_top1_margin_mean": 0.028406323378033973,
+          "norm_load_entropy_mean": 0.9939655920447806,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.7493333333333334,
+          "stability_015_mean": 0.7826666666666666,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.00057972107922503,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.00045704065848274265,
+              "mean_top1_margin": 0.028061034600776004,
+              "mean_top2_margin": 0.01582061845001883,
+              "norm_load_entropy": 0.9941532257772913,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.728,
+              "routing_stability": {
+                "sigma_0.05": 0.9205,
+                "sigma_0.15": 0.78575,
+                "sigma_0.25": 0.66325
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.0006073860995920309,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.00047551277044863554,
+              "mean_top1_margin": 0.0287988479341934,
+              "mean_top2_margin": 0.015531582441298626,
+              "norm_load_entropy": 0.9939700334639864,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.91825,
+                "sigma_0.15": 0.783,
+                "sigma_0.25": 0.658
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.0006343269131413469,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.00046574661346164933,
+              "mean_top1_margin": 0.02835908759913251,
+              "mean_top2_margin": 0.015950974709039924,
+              "norm_load_entropy": 0.9937735168930643,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.856,
+              "routing_stability": {
+                "sigma_0.05": 0.921,
+                "sigma_0.15": 0.77925,
+                "sigma_0.25": 0.6535
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_sinkhorn_bias": {
+          "router_s_plus_mean": 0.0006071446973194692,
+          "mean_top1_margin_mean": 0.028431282594236735,
+          "norm_load_entropy_mean": 0.9938919051587144,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.728,
+          "stability_015_mean": 0.7819999999999999,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.00057972107922503,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.00045704065848274265,
+              "mean_top1_margin": 0.028006340260381776,
+              "mean_top2_margin": 0.01584520079951983,
+              "norm_load_entropy": 0.9941078419055767,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.92125,
+                "sigma_0.15": 0.78375,
+                "sigma_0.25": 0.664
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.0006073860995920309,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.00047551277044863554,
+              "mean_top1_margin": 0.02889129170434208,
+              "mean_top2_margin": 0.015500199063703868,
+              "norm_load_entropy": 0.9939886007604207,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.664,
+              "routing_stability": {
+                "sigma_0.05": 0.918,
+                "sigma_0.15": 0.78475,
+                "sigma_0.25": 0.6575
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.0006343269131413469,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.00046574661346164933,
+              "mean_top1_margin": 0.02839621581798635,
+              "mean_top2_margin": 0.015924518582928617,
+              "norm_load_entropy": 0.9935792728101462,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.856,
+              "routing_stability": {
+                "sigma_0.05": 0.9245,
+                "sigma_0.15": 0.7775,
+                "sigma_0.25": 0.64925
+              },
+              "seed": 2
+            }
+          ]
+        }
+      }
+    },
+    "iso_d128_E256_top2": {
+      "n_experts": 256,
+      "d": 128,
+      "top_k": 2,
+      "train_eff_rank": 128.00000000000009,
+      "train_top16_var_pct": 12.500000000000004,
+      "modes": {
+        "random": {
+          "router_s_plus_mean": 0.34676555942364223,
+          "mean_top1_margin_mean": 0.027761155815726718,
+          "norm_load_entropy_mean": 0.9970198432421733,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.5253333333333334,
+          "stability_015_mean": 0.786,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.35160926613910615,
+              "router_s_minus": 0.3263350119352688,
+              "router_p999_s_plus": 0.27287154181496276,
+              "mean_top1_margin": 0.02731341847526282,
+              "mean_top2_margin": 0.015060902988696254,
+              "norm_load_entropy": 0.9973647482949892,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.472,
+              "routing_stability": {
+                "sigma_0.05": 0.92475,
+                "sigma_0.15": 0.785,
+                "sigma_0.25": 0.6535
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.3594447564466717,
+              "router_s_minus": 0.3892430951806485,
+              "router_p999_s_plus": 0.27140611070059706,
+              "mean_top1_margin": 0.02837387552276492,
+              "mean_top2_margin": 0.015373082152268796,
+              "norm_load_entropy": 0.9966618201564761,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.9335,
+                "sigma_0.15": 0.78225,
+                "sigma_0.25": 0.65775
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.32924265568514893,
+              "router_s_minus": 0.3256336213194699,
+              "router_p999_s_plus": 0.2683980611434966,
+              "mean_top1_margin": 0.02759617344915242,
+              "mean_top2_margin": 0.015311241856906178,
+              "norm_load_entropy": 0.9970329612750545,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.504,
+              "routing_stability": {
+                "sigma_0.05": 0.92,
+                "sigma_0.15": 0.79075,
+                "sigma_0.25": 0.66025
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "orthogonal_hash": {
+          "router_s_plus_mean": 0.35560654309673617,
+          "mean_top1_margin_mean": 0.028144506611194543,
+          "norm_load_entropy_mean": 0.9969645959359793,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.4826666666666668,
+          "stability_015_mean": 0.7820833333333334,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.31420204944594304,
+              "router_s_minus": 0.3360606323117595,
+              "router_p999_s_plus": 0.24560352167533014,
+              "mean_top1_margin": 0.027428094232850697,
+              "mean_top2_margin": 0.015480833837413248,
+              "norm_load_entropy": 0.9970006842192137,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.472,
+              "routing_stability": {
+                "sigma_0.05": 0.91275,
+                "sigma_0.15": 0.776,
+                "sigma_0.25": 0.64675
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.38944760255475425,
+              "router_s_minus": 0.3425366096362887,
+              "router_p999_s_plus": 0.25166241560386793,
+              "mean_top1_margin": 0.028814352780508506,
+              "mean_top2_margin": 0.0158128330305357,
+              "norm_load_entropy": 0.9968988318302505,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.472,
+              "routing_stability": {
+                "sigma_0.05": 0.927,
+                "sigma_0.15": 0.784,
+                "sigma_0.25": 0.66225
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.3631699772895114,
+              "router_s_minus": 0.35770215152829105,
+              "router_p999_s_plus": 0.25284830129701213,
+              "mean_top1_margin": 0.02819107282022443,
+              "mean_top2_margin": 0.015607120905102285,
+              "norm_load_entropy": 0.9969942717584733,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.504,
+              "routing_stability": {
+                "sigma_0.05": 0.92375,
+                "sigma_0.15": 0.78625,
+                "sigma_0.25": 0.64925
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sym_welch": {
+          "router_s_plus_mean": 0.08377581260851859,
+          "mean_top1_margin_mean": 0.027871759212671085,
+          "norm_load_entropy_mean": 0.9970699815551818,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.5360000000000003,
+          "stability_015_mean": 0.7758333333333334,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.08317312966287858,
+              "router_s_minus": 0.08338834980423651,
+              "router_p999_s_plus": 0.07980993825389157,
+              "mean_top1_margin": 0.027654727196022917,
+              "mean_top2_margin": 0.01569183694660454,
+              "norm_load_entropy": 0.9972348303253504,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.504,
+              "routing_stability": {
+                "sigma_0.05": 0.92125,
+                "sigma_0.15": 0.77475,
+                "sigma_0.25": 0.65025
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.08522417537484964,
+              "router_s_minus": 0.08287939276559728,
+              "router_p999_s_plus": 0.08006459111469123,
+              "mean_top1_margin": 0.027933632900382,
+              "mean_top2_margin": 0.015637431153383376,
+              "norm_load_entropy": 0.9964300547598295,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.536,
+              "routing_stability": {
+                "sigma_0.05": 0.918,
+                "sigma_0.15": 0.78425,
+                "sigma_0.25": 0.64675
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.0829301327878276,
+              "router_s_minus": 0.083636910033599,
+              "router_p999_s_plus": 0.08001948840596242,
+              "mean_top1_margin": 0.028026917541608343,
+              "mean_top2_margin": 0.015624192938250285,
+              "norm_load_entropy": 0.9975450595803657,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.568,
+              "routing_stability": {
+                "sigma_0.05": 0.92175,
+                "sigma_0.15": 0.7685,
+                "sigma_0.25": 0.64875
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.028503442671022252,
+          "norm_load_entropy_mean": 0.9969977854044844,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.5573333333333335,
+          "stability_015_mean": 0.7830833333333334,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.02885417000734068,
+              "mean_top2_margin": 0.015623997361967876,
+              "norm_load_entropy": 0.997123256425113,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.917,
+                "sigma_0.15": 0.79575,
+                "sigma_0.25": 0.66125
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.028042104948706344,
+              "mean_top2_margin": 0.015888877520330524,
+              "norm_load_entropy": 0.9969356987083323,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.472,
+              "routing_stability": {
+                "sigma_0.05": 0.92625,
+                "sigma_0.15": 0.77225,
+                "sigma_0.25": 0.653
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.02861405305701973,
+              "mean_top2_margin": 0.015592335407524768,
+              "norm_load_entropy": 0.9969344010800075,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.91625,
+                "sigma_0.15": 0.78125,
+                "sigma_0.25": 0.65975
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided_sinkhorn_bias": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.028552336320061458,
+          "norm_load_entropy_mean": 0.9959447820610992,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.7493333333333332,
+          "stability_015_mean": 0.7833333333333333,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.028851518283231497,
+              "mean_top2_margin": 0.015623329109337055,
+              "norm_load_entropy": 0.9971355071282438,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.632,
+              "routing_stability": {
+                "sigma_0.05": 0.9185,
+                "sigma_0.15": 0.7965,
+                "sigma_0.25": 0.65875
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.0282181143597426,
+              "mean_top2_margin": 0.01594046845320806,
+              "norm_load_entropy": 0.993761585933627,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.016,
+              "routing_stability": {
+                "sigma_0.05": 0.923,
+                "sigma_0.15": 0.77375,
+                "sigma_0.25": 0.66
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.028587376317210266,
+              "mean_top2_margin": 0.01560609876648389,
+              "norm_load_entropy": 0.9969372531214267,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.91725,
+                "sigma_0.15": 0.77975,
+                "sigma_0.25": 0.65825
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_uncal": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.028503442671022252,
+          "norm_load_entropy_mean": 0.9969977854044844,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.5573333333333335,
+          "stability_015_mean": 0.7830833333333334,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.02885417000734068,
+              "mean_top2_margin": 0.015623997361967876,
+              "norm_load_entropy": 0.997123256425113,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.917,
+                "sigma_0.15": 0.79575,
+                "sigma_0.25": 0.66125
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.028042104948706344,
+              "mean_top2_margin": 0.015888877520330524,
+              "norm_load_entropy": 0.9969356987083323,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.472,
+              "routing_stability": {
+                "sigma_0.05": 0.92625,
+                "sigma_0.15": 0.77225,
+                "sigma_0.25": 0.653
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.02861405305701973,
+              "mean_top2_margin": 0.015592335407524768,
+              "norm_load_entropy": 0.9969344010800075,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.91625,
+                "sigma_0.15": 0.78125,
+                "sigma_0.25": 0.65975
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_sinkhorn_bias": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.028552336320061458,
+          "norm_load_entropy_mean": 0.9959447820610992,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.7493333333333332,
+          "stability_015_mean": 0.7833333333333333,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.028851518283231497,
+              "mean_top2_margin": 0.015623329109337055,
+              "norm_load_entropy": 0.9971355071282438,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.632,
+              "routing_stability": {
+                "sigma_0.05": 0.9185,
+                "sigma_0.15": 0.7965,
+                "sigma_0.25": 0.65875
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.0282181143597426,
+              "mean_top2_margin": 0.01594046845320806,
+              "norm_load_entropy": 0.993761585933627,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.016,
+              "routing_stability": {
+                "sigma_0.05": 0.923,
+                "sigma_0.15": 0.77375,
+                "sigma_0.25": 0.66
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.028587376317210266,
+              "mean_top2_margin": 0.015606098766483889,
+              "norm_load_entropy": 0.9969372531214267,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.6,
+              "routing_stability": {
+                "sigma_0.05": 0.91725,
+                "sigma_0.15": 0.77975,
+                "sigma_0.25": 0.65825
+              },
+              "seed": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "llm_sweeps": {
+    "llm_Qwen2.5-0.5B_d64_E128_top1": {
+      "n_experts": 128,
+      "d": 64,
+      "top_k": 1,
+      "train_eff_rank": 50.326420050647975,
+      "train_top16_var_pct": 51.68269757720199,
+      "modes": {
+        "random": {
+          "router_s_plus_mean": 0.43708356799086023,
+          "mean_top1_margin_mean": 0.04034461557467746,
+          "norm_load_entropy_mean": 0.9731505503601152,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 3.15839243498818,
+          "stability_015_mean": 0.7965425531914893,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.44948982787674147,
+              "router_s_minus": 0.4746842204758336,
+              "router_p999_s_plus": 0.38481775518002115,
+              "mean_top1_margin": 0.03913094151649278,
+              "mean_top2_margin": 0.023219628674053305,
+              "norm_load_entropy": 0.9755389201338829,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.347517730496454,
+              "routing_stability": {
+                "sigma_0.05": 0.9292996453900709,
+                "sigma_0.15": 0.7898936170212766,
+                "sigma_0.25": 0.6684397163120568
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.4072433278601057,
+              "router_s_minus": 0.4650024774741486,
+              "router_p999_s_plus": 0.37062187812621356,
+              "mean_top1_margin": 0.04107212041434847,
+              "mean_top2_margin": 0.023686452878530696,
+              "norm_load_entropy": 0.9700645707425359,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.0638297872340425,
+              "routing_stability": {
+                "sigma_0.05": 0.9324024822695035,
+                "sigma_0.15": 0.8009751773049646,
+                "sigma_0.25": 0.675531914893617
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.4545175482357336,
+              "router_s_minus": 0.4403354849866735,
+              "router_p999_s_plus": 0.3447527871562066,
+              "mean_top1_margin": 0.04083078479319112,
+              "mean_top2_margin": 0.023663614357529013,
+              "norm_load_entropy": 0.9738481602039271,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.0638297872340425,
+              "routing_stability": {
+                "sigma_0.05": 0.9279698581560284,
+                "sigma_0.15": 0.7987588652482269,
+                "sigma_0.25": 0.6790780141843972
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "orthogonal_hash": {
+          "router_s_plus_mean": 0.4432412082852544,
+          "mean_top1_margin_mean": 0.04180031707028081,
+          "norm_load_entropy_mean": 0.9720489873120002,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 3.309692671394799,
+          "stability_015_mean": 0.7980939716312058,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.47865234668377565,
+              "router_s_minus": 0.40996921568186223,
+              "router_p999_s_plus": 0.36751686742968115,
+              "mean_top1_margin": 0.04172566077376297,
+              "mean_top2_margin": 0.023896842433378564,
+              "norm_load_entropy": 0.9733481323413735,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.4680851063829787,
+              "routing_stability": {
+                "sigma_0.05": 0.9299645390070922,
+                "sigma_0.15": 0.8003102836879432,
+                "sigma_0.25": 0.688386524822695
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.43862700710245484,
+              "router_s_minus": 0.3966029854517818,
+              "router_p999_s_plus": 0.37931594074188324,
+              "mean_top1_margin": 0.041633415847646765,
+              "mean_top2_margin": 0.023405169440666704,
+              "norm_load_entropy": 0.9703787734682989,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.5460992907801416,
+              "routing_stability": {
+                "sigma_0.05": 0.9284131205673759,
+                "sigma_0.15": 0.7949911347517731,
+                "sigma_0.25": 0.6806294326241135
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.41244427106953263,
+              "router_s_minus": 0.4358247515279258,
+              "router_p999_s_plus": 0.34866833454610097,
+              "mean_top1_margin": 0.04204187458943272,
+              "mean_top2_margin": 0.022894996366000613,
+              "norm_load_entropy": 0.9724200561263281,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.9148936170212765,
+              "routing_stability": {
+                "sigma_0.05": 0.9226507092198581,
+                "sigma_0.15": 0.7989804964539007,
+                "sigma_0.25": 0.675531914893617
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sym_welch": {
+          "router_s_plus_mean": 0.11199987151697388,
+          "mean_top1_margin_mean": 0.04243542089379507,
+          "norm_load_entropy_mean": 0.9749898217742782,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 2.846335697399527,
+          "stability_015_mean": 0.7938829787234042,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.11239397490408111,
+              "router_s_minus": 0.11080045261491724,
+              "router_p999_s_plus": 0.1087791613288966,
+              "mean_top1_margin": 0.04166507105470917,
+              "mean_top2_margin": 0.023977419501072718,
+              "norm_load_entropy": 0.9767217277579124,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.354609929078014,
+              "routing_stability": {
+                "sigma_0.05": 0.9268617021276596,
+                "sigma_0.15": 0.7907801418439716,
+                "sigma_0.25": 0.6781914893617021
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.11142531458951321,
+              "router_s_minus": 0.11185512490031377,
+              "router_p999_s_plus": 0.10877317203504056,
+              "mean_top1_margin": 0.042144084976613164,
+              "mean_top2_margin": 0.02333783615480319,
+              "norm_load_entropy": 0.9724884598427885,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.0354609929078014,
+              "routing_stability": {
+                "sigma_0.05": 0.9275265957446809,
+                "sigma_0.15": 0.7965425531914894,
+                "sigma_0.25": 0.6806294326241135
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.11218032505732736,
+              "router_s_minus": 0.11138166698688037,
+              "router_p999_s_plus": 0.1086657301553254,
+              "mean_top1_margin": 0.04349710665006288,
+              "mean_top2_margin": 0.023885956293062425,
+              "norm_load_entropy": 0.9757592777221333,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.148936170212766,
+              "routing_stability": {
+                "sigma_0.05": 0.9361702127659575,
+                "sigma_0.15": 0.7943262411347518,
+                "sigma_0.25": 0.6761968085106383
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided": {
+          "router_s_plus_mean": 1.071673170261289e-11,
+          "mean_top1_margin_mean": 0.04369853654468011,
+          "norm_load_entropy_mean": 0.9725602372164864,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 3.063829787234043,
+          "stability_015_mean": 0.8006796690307327,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 1.763478013391807e-11,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 8.625556257107644e-12,
+              "mean_top1_margin": 0.04484249691366804,
+              "mean_top2_margin": 0.02481628204007288,
+              "norm_load_entropy": 0.9685485172083962,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.1773049645390072,
+              "routing_stability": {
+                "sigma_0.05": 0.9332890070921985,
+                "sigma_0.15": 0.8080673758865248,
+                "sigma_0.25": 0.6886081560283688
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 8.737460984727929e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 4.356220829883903e-12,
+              "mean_top1_margin": 0.04324278394471733,
+              "mean_top2_margin": 0.02540837332657499,
+              "norm_load_entropy": 0.9725028653956659,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.5460992907801416,
+              "routing_stability": {
+                "sigma_0.05": 0.9257535460992907,
+                "sigma_0.15": 0.7974290780141844,
+                "sigma_0.25": 0.6855053191489362
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 5.777953989192673e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 2.4433177552862286e-12,
+              "mean_top1_margin": 0.04301032877565496,
+              "mean_top2_margin": 0.023629137916854427,
+              "norm_load_entropy": 0.9766293290453969,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.4680851063829787,
+              "routing_stability": {
+                "sigma_0.05": 0.9281914893617021,
+                "sigma_0.15": 0.7965425531914894,
+                "sigma_0.25": 0.6717641843971631
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided_sinkhorn_bias": {
+          "router_s_plus_mean": 1.071673170261289e-11,
+          "mean_top1_margin_mean": 0.0406775457241119,
+          "norm_load_entropy_mean": 0.9920652171354369,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.83451536643026,
+          "stability_015_mean": 0.7870862884160758,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 1.763478013391807e-11,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 8.625556257107644e-12,
+              "mean_top1_margin": 0.04146555758187951,
+              "mean_top2_margin": 0.023219071183223187,
+              "norm_load_entropy": 0.9923825706200725,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.900709219858156,
+              "routing_stability": {
+                "sigma_0.05": 0.9281914893617021,
+                "sigma_0.15": 0.7978723404255319,
+                "sigma_0.25": 0.662677304964539
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 8.737460984727929e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 4.356220829883903e-12,
+              "mean_top1_margin": 0.039853982550905616,
+              "mean_top2_margin": 0.023835035370749748,
+              "norm_load_entropy": 0.9922416554273668,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.7588652482269505,
+              "routing_stability": {
+                "sigma_0.05": 0.9257535460992907,
+                "sigma_0.15": 0.7792553191489362,
+                "sigma_0.25": 0.674645390070922
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 5.777953989192673e-12,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 2.4433177552862286e-12,
+              "mean_top1_margin": 0.04071309703955057,
+              "mean_top2_margin": 0.022470353137954015,
+              "norm_load_entropy": 0.9915714253588714,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.8439716312056738,
+              "routing_stability": {
+                "sigma_0.05": 0.9228723404255319,
+                "sigma_0.15": 0.7841312056737588,
+                "sigma_0.25": 0.6686613475177305
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_uncal": {
+          "router_s_plus_mean": 0.1599467153501782,
+          "mean_top1_margin_mean": 0.04651257976232167,
+          "norm_load_entropy_mean": 0.9676343833829056,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 3.111111111111111,
+          "stability_015_mean": 0.81072695035461,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.15293447060760965,
+              "router_s_minus": 1.0000000000000004,
+              "router_p999_s_plus": 0.13498444940767781,
+              "mean_top1_margin": 0.04767823754302055,
+              "mean_top2_margin": 0.026706035288065946,
+              "norm_load_entropy": 0.966060236691536,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.893617021276596,
+              "routing_stability": {
+                "sigma_0.05": 0.9339539007092199,
+                "sigma_0.15": 0.8111702127659575,
+                "sigma_0.25": 0.706781914893617
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.17854032708173634,
+              "router_s_minus": 1.0000000000000004,
+              "router_p999_s_plus": 0.14056043744435198,
+              "mean_top1_margin": 0.046395555576147586,
+              "mean_top2_margin": 0.02718460175261899,
+              "norm_load_entropy": 0.9646254114042907,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.801418439716312,
+              "routing_stability": {
+                "sigma_0.05": 0.9292996453900709,
+                "sigma_0.15": 0.8153812056737588,
+                "sigma_0.25": 0.7096631205673759
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.14836534836118864,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.1367646529596741,
+              "mean_top1_margin": 0.04546394616779686,
+              "mean_top2_margin": 0.025597284730095895,
+              "norm_load_entropy": 0.97221750205289,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.6382978723404253,
+              "routing_stability": {
+                "sigma_0.05": 0.9306294326241135,
+                "sigma_0.15": 0.8056294326241135,
+                "sigma_0.25": 0.705895390070922
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_sinkhorn_bias": {
+          "router_s_plus_mean": 0.1599467153501782,
+          "mean_top1_margin_mean": 0.04284833078262029,
+          "norm_load_entropy_mean": 0.9921908612400453,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 1.83451536643026,
+          "stability_015_mean": 0.7992021276595743,
+          "runs": [
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.15293447060760965,
+              "router_s_minus": 1.0000000000000004,
+              "router_p999_s_plus": 0.13498444940767781,
+              "mean_top1_margin": 0.043557905223078223,
+              "mean_top2_margin": 0.024930696911341668,
+              "norm_load_entropy": 0.9927229384697677,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.929078014184397,
+              "routing_stability": {
+                "sigma_0.05": 0.9390514184397163,
+                "sigma_0.15": 0.8067375886524822,
+                "sigma_0.25": 0.6875
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.17854032708173634,
+              "router_s_minus": 1.0000000000000004,
+              "router_p999_s_plus": 0.14056043744435198,
+              "mean_top1_margin": 0.0420667303807199,
+              "mean_top2_margin": 0.024640480201003956,
+              "norm_load_entropy": 0.9925612646357546,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.702127659574468,
+              "routing_stability": {
+                "sigma_0.05": 0.9337322695035462,
+                "sigma_0.15": 0.7916666666666666,
+                "sigma_0.25": 0.6877216312056738
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 128,
+              "d": 64,
+              "top_k": 1,
+              "router_s_plus": 0.14836534836118864,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.1367646529596741,
+              "mean_top1_margin": 0.04292035674406275,
+              "mean_top2_margin": 0.024234869985827655,
+              "norm_load_entropy": 0.9912883806146137,
+              "dead_experts": 0,
+              "peak_load_ratio": 1.872340425531915,
+              "routing_stability": {
+                "sigma_0.05": 0.9279698581560284,
+                "sigma_0.15": 0.7992021276595744,
+                "sigma_0.25": 0.6792996453900709
+              },
+              "seed": 2
+            }
+          ]
+        }
+      }
+    },
+    "llm_Qwen2.5-0.5B_d128_E256_top1": {
+      "n_experts": 256,
+      "d": 128,
+      "top_k": 1,
+      "train_eff_rank": 82.61409349694607,
+      "train_top16_var_pct": 42.947312264619,
+      "modes": {
+        "random": {
+          "router_s_plus_mean": 0.34676555942364223,
+          "mean_top1_margin_mean": 0.02765033124253931,
+          "norm_load_entropy_mean": 0.9619279651156466,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 4.747044917257683,
+          "stability_015_mean": 0.7735667848699763,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.35160926613910615,
+              "router_s_minus": 0.3263350119352688,
+              "router_p999_s_plus": 0.27287154181496276,
+              "mean_top1_margin": 0.028599741814129487,
+              "mean_top2_margin": 0.015369534470893672,
+              "norm_load_entropy": 0.9586702268630133,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.709219858156028,
+              "routing_stability": {
+                "sigma_0.05": 0.9210992907801419,
+                "sigma_0.15": 0.7799202127659575,
+                "sigma_0.25": 0.657136524822695
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.3594447564466717,
+              "router_s_minus": 0.3892430951806485,
+              "router_p999_s_plus": 0.27140611070059706,
+              "mean_top1_margin": 0.026722786951164333,
+              "mean_top2_margin": 0.015274077582601754,
+              "norm_load_entropy": 0.9628067632144575,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.879432624113475,
+              "routing_stability": {
+                "sigma_0.05": 0.9199911347517731,
+                "sigma_0.15": 0.7677304964539007,
+                "sigma_0.25": 0.6558067375886525
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.32924265568514893,
+              "router_s_minus": 0.3256336213194699,
+              "router_p999_s_plus": 0.2683980611434966,
+              "mean_top1_margin": 0.027628464962324097,
+              "mean_top2_margin": 0.015230967997669778,
+              "norm_load_entropy": 0.9643069052694689,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.652482269503546,
+              "routing_stability": {
+                "sigma_0.05": 0.9204343971631206,
+                "sigma_0.15": 0.7730496453900709,
+                "sigma_0.25": 0.6593528368794326
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "orthogonal_hash": {
+          "router_s_plus_mean": 0.35560654309673617,
+          "mean_top1_margin_mean": 0.02796309392065686,
+          "norm_load_entropy_mean": 0.9612215205741131,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 5.030732860520094,
+          "stability_015_mean": 0.7815455082742316,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.31420204944594304,
+              "router_s_minus": 0.3360606323117595,
+              "router_p999_s_plus": 0.24560352167533014,
+              "mean_top1_margin": 0.027945167918311968,
+              "mean_top2_margin": 0.015265610399270487,
+              "norm_load_entropy": 0.9654497235557924,
+              "dead_experts": 0,
+              "peak_load_ratio": 6.468085106382978,
+              "routing_stability": {
+                "sigma_0.05": 0.9171099290780141,
+                "sigma_0.15": 0.773936170212766,
+                "sigma_0.25": 0.6453900709219859
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.38944760255475425,
+              "router_s_minus": 0.3425366096362887,
+              "router_p999_s_plus": 0.25166241560386793,
+              "mean_top1_margin": 0.027994397249988794,
+              "mean_top2_margin": 0.015276646197351992,
+              "norm_load_entropy": 0.9622042948464213,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.425531914893617,
+              "routing_stability": {
+                "sigma_0.05": 0.9312943262411347,
+                "sigma_0.15": 0.7843528368794326,
+                "sigma_0.25": 0.6606826241134752
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.3631699772895114,
+              "router_s_minus": 0.35770215152829105,
+              "router_p999_s_plus": 0.25284830129701213,
+              "mean_top1_margin": 0.027949716593669828,
+              "mean_top2_margin": 0.015468260321877631,
+              "norm_load_entropy": 0.9560105433201255,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.198581560283688,
+              "routing_stability": {
+                "sigma_0.05": 0.9210992907801419,
+                "sigma_0.15": 0.7863475177304965,
+                "sigma_0.25": 0.6522606382978723
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sym_welch": {
+          "router_s_plus_mean": 0.08377581260851859,
+          "mean_top1_margin_mean": 0.028066731660422905,
+          "norm_load_entropy_mean": 0.9584280835820908,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 4.973995271867612,
+          "stability_015_mean": 0.7778516548463358,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.08317312966287858,
+              "router_s_minus": 0.08338834980423651,
+              "router_p999_s_plus": 0.07980993825389157,
+              "mean_top1_margin": 0.028366172091102187,
+              "mean_top2_margin": 0.015724203376759064,
+              "norm_load_entropy": 0.9561700745711034,
+              "dead_experts": 0,
+              "peak_load_ratio": 5.1063829787234045,
+              "routing_stability": {
+                "sigma_0.05": 0.9277482269503546,
+                "sigma_0.15": 0.768395390070922,
+                "sigma_0.25": 0.6511524822695035
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.08522417537484964,
+              "router_s_minus": 0.08287939276559728,
+              "router_p999_s_plus": 0.08006459111469123,
+              "mean_top1_margin": 0.02791087816707311,
+              "mean_top2_margin": 0.01577178303659102,
+              "norm_load_entropy": 0.9557988646132712,
+              "dead_experts": 0,
+              "peak_load_ratio": 6.070921985815603,
+              "routing_stability": {
+                "sigma_0.05": 0.9242021276595744,
+                "sigma_0.15": 0.7810283687943262,
+                "sigma_0.25": 0.6438386524822695
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.0829301327878276,
+              "router_s_minus": 0.083636910033599,
+              "router_p999_s_plus": 0.08001948840596242,
+              "mean_top1_margin": 0.027923144723093422,
+              "mean_top2_margin": 0.015470825546935104,
+              "norm_load_entropy": 0.963315311561898,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.74468085106383,
+              "routing_stability": {
+                "sigma_0.05": 0.9290780141843972,
+                "sigma_0.15": 0.7841312056737588,
+                "sigma_0.25": 0.6527039007092199
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.02836142217328463,
+          "norm_load_entropy_mean": 0.9599710615601419,
+          "dead_experts_mean": 0.3333333333333333,
+          "peak_load_ratio_mean": 5.598108747044917,
+          "stability_015_mean": 0.7844267139479905,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.028218997764503612,
+              "mean_top2_margin": 0.015605911365270505,
+              "norm_load_entropy": 0.9647747459823904,
+              "dead_experts": 1,
+              "peak_load_ratio": 4.085106382978723,
+              "routing_stability": {
+                "sigma_0.05": 0.9204343971631206,
+                "sigma_0.15": 0.7927748226950354,
+                "sigma_0.25": 0.6513741134751773
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.0289328660548008,
+              "mean_top2_margin": 0.016044598512273436,
+              "norm_load_entropy": 0.9552553641243043,
+              "dead_experts": 0,
+              "peak_load_ratio": 7.48936170212766,
+              "routing_stability": {
+                "sigma_0.05": 0.9250886524822695,
+                "sigma_0.15": 0.782136524822695,
+                "sigma_0.25": 0.6620124113475178
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.027932402700549475,
+              "mean_top2_margin": 0.01564501245505241,
+              "norm_load_entropy": 0.9598830745737308,
+              "dead_experts": 0,
+              "peak_load_ratio": 5.219858156028369,
+              "routing_stability": {
+                "sigma_0.05": 0.9177748226950354,
+                "sigma_0.15": 0.7783687943262412,
+                "sigma_0.25": 0.6509308510638298
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided_sinkhorn_bias": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.02632539361560608,
+          "norm_load_entropy_mean": 0.9764628139237709,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 2.9692671394799053,
+          "stability_015_mean": 0.7685431442080378,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.026457967471577963,
+              "mean_top2_margin": 0.01478588962146163,
+              "norm_load_entropy": 0.976408202719547,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.234042553191489,
+              "routing_stability": {
+                "sigma_0.05": 0.9204343971631206,
+                "sigma_0.15": 0.7781471631205674,
+                "sigma_0.25": 0.6440602836879432
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.026550924070120167,
+              "mean_top2_margin": 0.014751432412035338,
+              "norm_load_entropy": 0.9780538062203136,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.5531914893617023,
+              "routing_stability": {
+                "sigma_0.05": 0.9208776595744681,
+                "sigma_0.15": 0.7750443262411347,
+                "sigma_0.25": 0.6332003546099291
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.025967289305120093,
+              "mean_top2_margin": 0.014483706288128647,
+              "norm_load_entropy": 0.9749264328314523,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.120567375886525,
+              "routing_stability": {
+                "sigma_0.05": 0.9164450354609929,
+                "sigma_0.15": 0.7524379432624113,
+                "sigma_0.25": 0.6347517730496454
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_uncal": {
+          "router_s_plus_mean": 0.16989846986429913,
+          "mean_top1_margin_mean": 0.03297770344804608,
+          "norm_load_entropy_mean": 0.9359253454592554,
+          "dead_experts_mean": 2.0,
+          "peak_load_ratio_mean": 7.243498817966902,
+          "stability_015_mean": 0.8110963356973996,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.15905220551536633,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.13271914226347042,
+              "mean_top1_margin": 0.03259885871965896,
+              "mean_top2_margin": 0.018225290739937644,
+              "norm_load_entropy": 0.941329618313702,
+              "dead_experts": 3,
+              "peak_load_ratio": 4.879432624113475,
+              "routing_stability": {
+                "sigma_0.05": 0.9352836879432624,
+                "sigma_0.15": 0.8127216312056738,
+                "sigma_0.25": 0.6945921985815603
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.17808775415456923,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.12996886204499564,
+              "mean_top1_margin": 0.03341391541283923,
+              "mean_top2_margin": 0.01883231246871119,
+              "norm_load_entropy": 0.9300630204027922,
+              "dead_experts": 1,
+              "peak_load_ratio": 8.680851063829786,
+              "routing_stability": {
+                "sigma_0.05": 0.9372783687943262,
+                "sigma_0.15": 0.8140514184397163,
+                "sigma_0.25": 0.7041223404255319
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.1725554499229618,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.12796627605620475,
+              "mean_top1_margin": 0.03292033621164006,
+              "mean_top2_margin": 0.017862266844911205,
+              "norm_load_entropy": 0.9363833976612719,
+              "dead_experts": 2,
+              "peak_load_ratio": 8.170212765957446,
+              "routing_stability": {
+                "sigma_0.05": 0.9312943262411347,
+                "sigma_0.15": 0.8065159574468085,
+                "sigma_0.25": 0.6996897163120568
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_sinkhorn_bias": {
+          "router_s_plus_mean": 0.16989846986429913,
+          "mean_top1_margin_mean": 0.0286371166926163,
+          "norm_load_entropy_mean": 0.9813955599792153,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 2.780141843971631,
+          "stability_015_mean": 0.7905585106382979,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.15905220551536633,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.13271914226347042,
+              "mean_top1_margin": 0.02875260836631607,
+              "mean_top2_margin": 0.016713000408643475,
+              "norm_load_entropy": 0.9801884324560587,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.950354609929078,
+              "routing_stability": {
+                "sigma_0.05": 0.9259751773049646,
+                "sigma_0.15": 0.7921099290780141,
+                "sigma_0.25": 0.6586879432624113
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.17808775415456923,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.12996886204499564,
+              "mean_top1_margin": 0.028908910364068056,
+              "mean_top2_margin": 0.016444970107931375,
+              "norm_load_entropy": 0.9815011284207761,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.780141843971631,
+              "routing_stability": {
+                "sigma_0.05": 0.9242021276595744,
+                "sigma_0.15": 0.7987588652482269,
+                "sigma_0.25": 0.65625
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 1,
+              "router_s_plus": 0.1725554499229618,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.12796627605620475,
+              "mean_top1_margin": 0.028249831347464765,
+              "mean_top2_margin": 0.016124380972142912,
+              "norm_load_entropy": 0.9824971190608113,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.6099290780141846,
+              "routing_stability": {
+                "sigma_0.05": 0.9184397163120568,
+                "sigma_0.15": 0.7808067375886525,
+                "sigma_0.25": 0.6604609929078015
+              },
+              "seed": 2
+            }
+          ]
+        }
+      }
+    },
+    "llm_Qwen2.5-0.5B_d128_E256_top2": {
+      "n_experts": 256,
+      "d": 128,
+      "top_k": 2,
+      "train_eff_rank": 82.61409349694607,
+      "train_top16_var_pct": 42.947312264619,
+      "modes": {
+        "random": {
+          "router_s_plus_mean": 0.34676555942364223,
+          "mean_top1_margin_mean": 0.02765033124253931,
+          "norm_load_entropy_mean": 0.9729426045310231,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 3.810874704491726,
+          "stability_015_mean": 0.7735667848699763,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.35160926613910615,
+              "router_s_minus": 0.3263350119352688,
+              "router_p999_s_plus": 0.27287154181496276,
+              "mean_top1_margin": 0.028599741814129487,
+              "mean_top2_margin": 0.015369534470893672,
+              "norm_load_entropy": 0.9711725192567497,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.6879432624113475,
+              "routing_stability": {
+                "sigma_0.05": 0.9210992907801419,
+                "sigma_0.15": 0.7799202127659575,
+                "sigma_0.25": 0.657136524822695
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.3594447564466717,
+              "router_s_minus": 0.3892430951806485,
+              "router_p999_s_plus": 0.27140611070059706,
+              "mean_top1_margin": 0.026722786951164333,
+              "mean_top2_margin": 0.015274077582601754,
+              "norm_load_entropy": 0.973053765822595,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.226950354609929,
+              "routing_stability": {
+                "sigma_0.05": 0.9199911347517731,
+                "sigma_0.15": 0.7677304964539007,
+                "sigma_0.25": 0.6558067375886525
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.32924265568514893,
+              "router_s_minus": 0.3256336213194699,
+              "router_p999_s_plus": 0.2683980611434966,
+              "mean_top1_margin": 0.027628464962324097,
+              "mean_top2_margin": 0.015230967997669778,
+              "norm_load_entropy": 0.9746015285137247,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.517730496453901,
+              "routing_stability": {
+                "sigma_0.05": 0.9204343971631206,
+                "sigma_0.15": 0.7730496453900709,
+                "sigma_0.25": 0.6593528368794326
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "orthogonal_hash": {
+          "router_s_plus_mean": 0.35560654309673617,
+          "mean_top1_margin_mean": 0.02796309392065686,
+          "norm_load_entropy_mean": 0.9727851190143184,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 3.631205673758865,
+          "stability_015_mean": 0.7815455082742316,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.31420204944594304,
+              "router_s_minus": 0.3360606323117595,
+              "router_p999_s_plus": 0.24560352167533014,
+              "mean_top1_margin": 0.027945167918311968,
+              "mean_top2_margin": 0.015265610399270487,
+              "norm_load_entropy": 0.9768182563178959,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.283687943262412,
+              "routing_stability": {
+                "sigma_0.05": 0.9171099290780141,
+                "sigma_0.15": 0.773936170212766,
+                "sigma_0.25": 0.6453900709219859
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.38944760255475425,
+              "router_s_minus": 0.3425366096362887,
+              "router_p999_s_plus": 0.25166241560386793,
+              "mean_top1_margin": 0.027994397249988794,
+              "mean_top2_margin": 0.015276646197351992,
+              "norm_load_entropy": 0.9734564429753935,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.2624113475177303,
+              "routing_stability": {
+                "sigma_0.05": 0.9312943262411347,
+                "sigma_0.15": 0.7843528368794326,
+                "sigma_0.25": 0.6606826241134752
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.3631699772895114,
+              "router_s_minus": 0.35770215152829105,
+              "router_p999_s_plus": 0.25284830129701213,
+              "mean_top1_margin": 0.027949716593669828,
+              "mean_top2_margin": 0.015468260321877631,
+              "norm_load_entropy": 0.9680806577496657,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.347517730496454,
+              "routing_stability": {
+                "sigma_0.05": 0.9210992907801419,
+                "sigma_0.15": 0.7863475177304965,
+                "sigma_0.25": 0.6522606382978723
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sym_welch": {
+          "router_s_plus_mean": 0.08377581260851859,
+          "mean_top1_margin_mean": 0.028066731660422905,
+          "norm_load_entropy_mean": 0.9706956319196912,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 4.113475177304965,
+          "stability_015_mean": 0.7778516548463358,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.08317312966287858,
+              "router_s_minus": 0.08338834980423651,
+              "router_p999_s_plus": 0.07980993825389157,
+              "mean_top1_margin": 0.028366172091102187,
+              "mean_top2_margin": 0.015724203376759064,
+              "norm_load_entropy": 0.9698630597324316,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.74468085106383,
+              "routing_stability": {
+                "sigma_0.05": 0.9277482269503546,
+                "sigma_0.15": 0.768395390070922,
+                "sigma_0.25": 0.6511524822695035
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.08522417537484964,
+              "router_s_minus": 0.08287939276559728,
+              "router_p999_s_plus": 0.08006459111469123,
+              "mean_top1_margin": 0.02791087816707311,
+              "mean_top2_margin": 0.01577178303659102,
+              "norm_load_entropy": 0.9670763978721948,
+              "dead_experts": 0,
+              "peak_load_ratio": 5.843971631205674,
+              "routing_stability": {
+                "sigma_0.05": 0.9242021276595744,
+                "sigma_0.15": 0.7810283687943262,
+                "sigma_0.25": 0.6438386524822695
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.0829301327878276,
+              "router_s_minus": 0.083636910033599,
+              "router_p999_s_plus": 0.08001948840596242,
+              "mean_top1_margin": 0.027923144723093422,
+              "mean_top2_margin": 0.015470825546935104,
+              "norm_load_entropy": 0.9751474381544472,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.75177304964539,
+              "routing_stability": {
+                "sigma_0.05": 0.9290780141843972,
+                "sigma_0.15": 0.7841312056737588,
+                "sigma_0.25": 0.6527039007092199
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.02836142217328463,
+          "norm_load_entropy_mean": 0.9721478686533116,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 4.170212765957447,
+          "stability_015_mean": 0.7844267139479905,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.028218997764503612,
+              "mean_top2_margin": 0.015605911365270505,
+              "norm_load_entropy": 0.9741676254549902,
+              "dead_experts": 0,
+              "peak_load_ratio": 3.120567375886525,
+              "routing_stability": {
+                "sigma_0.05": 0.9204343971631206,
+                "sigma_0.15": 0.7927748226950354,
+                "sigma_0.25": 0.6513741134751773
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.0289328660548008,
+              "mean_top2_margin": 0.016044598512273436,
+              "norm_load_entropy": 0.9698822555553133,
+              "dead_experts": 0,
+              "peak_load_ratio": 5.219858156028369,
+              "routing_stability": {
+                "sigma_0.05": 0.9250886524822695,
+                "sigma_0.15": 0.782136524822695,
+                "sigma_0.25": 0.6620124113475178
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.027932402700549475,
+              "mean_top2_margin": 0.01564501245505241,
+              "norm_load_entropy": 0.972393724949631,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.170212765957447,
+              "routing_stability": {
+                "sigma_0.05": 0.9177748226950354,
+                "sigma_0.15": 0.7783687943262412,
+                "sigma_0.25": 0.6509308510638298
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "iso_one_sided_sinkhorn_bias": {
+          "router_s_plus_mean": 1.5764133474297105e-07,
+          "mean_top1_margin_mean": 0.02622609406279225,
+          "norm_load_entropy_mean": 0.9900469307536613,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 2.099290780141844,
+          "stability_015_mean": 0.7671394799054374,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 7.754652617997519e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 1.1883537700973931e-08,
+              "mean_top1_margin": 0.026341246025394692,
+              "mean_top2_margin": 0.01471538044773804,
+              "norm_load_entropy": 0.9910081257821544,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.0141843971631204,
+              "routing_stability": {
+                "sigma_0.05": 0.9124556737588653,
+                "sigma_0.15": 0.7721631205673759,
+                "sigma_0.25": 0.6389627659574468
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 3.085614095469782e-07,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 3.949357088722222e-08,
+              "mean_top1_margin": 0.026421483025488884,
+              "mean_top2_margin": 0.01489767422644782,
+              "norm_load_entropy": 0.9903348651088032,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.0425531914893615,
+              "routing_stability": {
+                "sigma_0.05": 0.9164450354609929,
+                "sigma_0.15": 0.7666223404255319,
+                "sigma_0.25": 0.6487145390070922
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 8.681606850195981e-08,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 8.02641451041085e-09,
+              "mean_top1_margin": 0.025915553137493164,
+              "mean_top2_margin": 0.014336349607737464,
+              "norm_load_entropy": 0.9887978013700268,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.2411347517730498,
+              "routing_stability": {
+                "sigma_0.05": 0.9202127659574468,
+                "sigma_0.15": 0.7626329787234043,
+                "sigma_0.25": 0.6332003546099291
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_uncal": {
+          "router_s_plus_mean": 0.16989846986429913,
+          "mean_top1_margin_mean": 0.03297770344804608,
+          "norm_load_entropy_mean": 0.9529976320463726,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 5.191489361702128,
+          "stability_015_mean": 0.8110963356973996,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.15905220551536633,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.13271914226347042,
+              "mean_top1_margin": 0.03259885871965896,
+              "mean_top2_margin": 0.018225290739937644,
+              "norm_load_entropy": 0.9550476663029946,
+              "dead_experts": 0,
+              "peak_load_ratio": 4.028368794326241,
+              "routing_stability": {
+                "sigma_0.05": 0.9352836879432624,
+                "sigma_0.15": 0.8127216312056738,
+                "sigma_0.25": 0.6945921985815603
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.17808775415456923,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.12996886204499564,
+              "mean_top1_margin": 0.03341391541283923,
+              "mean_top2_margin": 0.01883231246871119,
+              "norm_load_entropy": 0.9498074709980936,
+              "dead_experts": 0,
+              "peak_load_ratio": 5.900709219858156,
+              "routing_stability": {
+                "sigma_0.05": 0.9372783687943262,
+                "sigma_0.15": 0.8140514184397163,
+                "sigma_0.25": 0.7041223404255319
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.1725554499229618,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.12796627605620475,
+              "mean_top1_margin": 0.03292033621164006,
+              "mean_top2_margin": 0.017862266844911205,
+              "norm_load_entropy": 0.9541377588380296,
+              "dead_experts": 0,
+              "peak_load_ratio": 5.6453900709219855,
+              "routing_stability": {
+                "sigma_0.05": 0.9312943262411347,
+                "sigma_0.15": 0.8065159574468085,
+                "sigma_0.25": 0.6996897163120568
+              },
+              "seed": 2
+            }
+          ]
+        },
+        "sigma_cone_sinkhorn_bias": {
+          "router_s_plus_mean": 0.16989846986429913,
+          "mean_top1_margin_mean": 0.028872906065677804,
+          "norm_load_entropy_mean": 0.9915682334335482,
+          "dead_experts_mean": 0.0,
+          "peak_load_ratio_mean": 2.146572104018912,
+          "stability_015_mean": 0.7928486997635934,
+          "runs": [
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.15905220551536633,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.13271914226347042,
+              "mean_top1_margin": 0.02900434563567376,
+              "mean_top2_margin": 0.016556435026826067,
+              "norm_load_entropy": 0.9915363338226238,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.1843971631205674,
+              "routing_stability": {
+                "sigma_0.05": 0.9308510638297872,
+                "sigma_0.15": 0.7945478723404256,
+                "sigma_0.25": 0.6664450354609929
+              },
+              "seed": 0
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.17808775415456923,
+              "router_s_minus": 1.0000000000000007,
+              "router_p999_s_plus": 0.12996886204499564,
+              "mean_top1_margin": 0.028962371931795693,
+              "mean_top2_margin": 0.01665902366986526,
+              "norm_load_entropy": 0.9914701219669076,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.099290780141844,
+              "routing_stability": {
+                "sigma_0.05": 0.9248670212765957,
+                "sigma_0.15": 0.7972074468085106,
+                "sigma_0.25": 0.6686613475177305
+              },
+              "seed": 1
+            },
+            {
+              "n_experts": 256,
+              "d": 128,
+              "top_k": 2,
+              "router_s_plus": 0.1725554499229618,
+              "router_s_minus": 1.0000000000000009,
+              "router_p999_s_plus": 0.12796627605620475,
+              "mean_top1_margin": 0.02865200062956396,
+              "mean_top2_margin": 0.016068534295781017,
+              "norm_load_entropy": 0.9916982445111132,
+              "dead_experts": 0,
+              "peak_load_ratio": 2.1560283687943262,
+              "routing_stability": {
+                "sigma_0.05": 0.9253102836879432,
+                "sigma_0.15": 0.786790780141844,
+                "sigma_0.25": 0.6615691489361702
+              },
+              "seed": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "wall_sec": 91.63
+}

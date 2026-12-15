@@ -1,0 +1,16 @@
+{
+  "asym_cone_grad_N1024_d128": {
+    "scalar_ms": 166.929,
+    "avx2_ms": 41.978,
+    "avx512_ms": 34.880,
+    "avx2_speedup": 3.977,
+    "avx512_speedup": 4.786
+  },
+  "jumprelu_encode_B2048_N2048_d128": {
+    "scalar_ms": 218.819,
+    "avx2_ms": 64.041,
+    "avx512_ms": 60.723,
+    "avx2_speedup": 3.417,
+    "avx512_speedup": 3.604
+  }
+}
