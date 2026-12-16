@@ -6,12 +6,16 @@
   </picture>
 </p>
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25262447.svg)](https://doi.org/10.5281/zenodo.25262447)
 [![CI](https://github.com/inSeas0n/relu-cone-packing/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/relu-cone-packing/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-1a73e8.svg)](LICENSE)
 [![Data: CC0-1.0](https://img.shields.io/badge/Proofs%20%26%20Data-CC0--1.0-188038.svg)](LICENSE-DATA-CC0)
 [![Monograph: CC-BY-4.0](https://img.shields.io/badge/Monograph-CC--BY--4.0-7c3aed.svg)](LICENSE-DOCS-CC-BY-4.0)
 
 # ReLU-Cone: Asymmetric One-Sided & `(a,b)`-Avoiding Spherical Packing for Sparse Autoencoders, MoE Routers & Superposition Capacity
+
+- **Author:** Jordan D. Endres (Independent Researcher · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · [`jordanendres.com`](https://jordanendres.com))
+- **Archival DOIs:** Version `v1.0.0` [`10.5281/zenodo.25262447`](https://doi.org/10.5281/zenodo.25262447) · Concept (all versions) [`10.5281/zenodo.25262446`](https://doi.org/10.5281/zenodo.25262446) · Monograph PDF & arXiv source on [v1.0.0 Release](https://github.com/inSeas0n/relu-cone-packing/releases/tag/v1.0.0)
 
 **ReLU-Cone** closes the mathematical and systems gap between **symmetric Welch/Gerzon line packing** ($`\max_{i \neq j} \lvert \langle u_i, u_j \rangle \rvert \le \mu`$) and **asymmetric one-sided / `(a,b)`-avoiding spherical packing** ([arXiv:2611.08709](https://arxiv.org/abs/2611.08709), $`\langle u_i, u_j \rangle \in [-1, a] \cup [b, s^+]`$) for non-negative sparse neural layers (`ReLU` / `JumpReLU` / `BatchTopK` Sparse Autoencoders, noisy Hopfield/SDM associative memory, and overcomplete `Top-k` Mixture-of-Experts routers).
 
