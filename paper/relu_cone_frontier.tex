@@ -110,13 +110,12 @@ $(64, 0.15)$ & $(-0.85,-0.30)$ & $2725.39$  & $\mathbf{8281.55}$ & $9107.95$  & 
 \begin{tikzpicture}[x=1.0cm,y=0.62cm,>=stealth]
   % Axes
   \draw[GRBorder,thick] (0,0) -- (12.8,0);
-  \draw[GRBorder,thick] (0,0) -- (0,6.1);
+  \draw[GRBorder,thick] (0,0) -- (0,6.15);
   \foreach \y in {1,2,3,4,5,6} {
     \draw[GRBorder,dashed] (0,\y) -- (12.8,\y);
     \node[left,font=\sffamily\footnotesize,color=GRSlate] at (-0.1,\y) {\y$\times$};
   }
   \draw[GRRed,thick,dotted] (0,1) -- (12.8,1);
-  \node[right,font=\sffamily\footnotesize,color=GRRed] at (10.1,1.32) {Sym.\ Welch (1.0$\times$)};
 
   % Bars: (label, avoid_mult, onesided_mult, x_pos)
   \foreach \lbl/\av/\os/\xp in {
@@ -134,11 +133,13 @@ $(64, 0.15)$ & $(-0.85,-0.30)$ & $2725.39$  & $\mathbf{8281.55}$ & $9107.95$  & 
     \node[above,font=\sffamily\footnotesize,color=GRInk] at (\xp-0.22,\av+0.05) {\av};
     \node[below,font=\sffamily\footnotesize,color=GRSlate] at (\xp,-0.15) {\lbl};
   }
-  % Legend
-  \fill[GRBlue] (0.5,5.45) rectangle (0.95,5.85);
-  \node[right,font=\sffamily\footnotesize,color=GRInk] at (1.02,5.65) {$(a,b)$-Avoiding LP / Sym.\ LP};
-  \fill[GRGreen!80!white] (5.5,5.45) rectangle (5.95,5.85);
-  \node[right,font=\sffamily\footnotesize,color=GRInk] at (6.02,5.65) {Pure One-Sided LP / Sym.\ LP};
+  % Clean unobstructed legend above plot area
+  \fill[GRBlue] (0.2,6.45) rectangle (0.62,6.82);
+  \node[right,font=\sffamily\footnotesize,color=GRInk] at (0.68,6.63) {$(a,b)$-Avoiding LP / Sym.};
+  \fill[GRGreen!80!white] (4.85,6.45) rectangle (5.27,6.82);
+  \node[right,font=\sffamily\footnotesize,color=GRInk] at (5.33,6.63) {Pure One-Sided LP / Sym.};
+  \draw[GRRed,thick,dotted] (9.55,6.63) -- (10.15,6.63);
+  \node[right,font=\sffamily\footnotesize,color=GRRed] at (10.20,6.63) {Sym.\ Welch ($1.0\times$)};
 \end{tikzpicture}
 \caption{Degree-8 Delsarte/Levenshtein LP cardinality multiplier relative to symmetric line packing across $(d, s^+)$ cells (Table~\ref{tab:lp-headroom}). Excising the intermediate negative band $(a,b)$ preserves $91\%\text{--}100\%$ of the full one-sided gain.}
 \label{fig:lp-multiplier}
@@ -323,7 +324,7 @@ On train-only RMS-standardized L12 residual streams ($d=896$, $N=1792$ [$2\times
 \end{itemize}
 
 % PHASE2_SUITE_B_TABLE_START
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Suite~B real LLM SAE benchmarks on pre-sealed blind holdouts (3 seeds per cell; peak GPU VRAM $4{,}960.7\text{ MiB} \le 12\text{ GiB}$). \texttt{DataSample}/\texttt{KMeans} suffer severe duplicate collapse ($\cos>0.8$, up to $180{,}612$ pairs at $16\times$) and dead latents.}
 \label{tab:suite-b}
@@ -395,9 +396,9 @@ On isotropic tokens ($E = 2d$: $E=128, d=64$ and $E=256, d=128$), Riemannian one
 On real anisotropic \texttt{Qwen2.5-0.5B} L12 hidden states (projected to $d=64$ and $d=128$, effective rank $82.61/128$, top-16 variance $42.9\%$), Suite~C exposes a critical systems lesson (Table~\ref{tab:suite-c}): uncalibrated geometric routers suffer severe peak-load imbalance (\texttt{iso\_one\_sided}: $5.60\times$, $0.3$ dead; \texttt{sigma\_cone\_uncal}: $7.24\times$, $2.0$ dead). Pairing \texttt{SigmaCone} with train-only Sinkhorn-inspired bias calibration (\texttt{sigma\_cone\_sinkhorn\_bias}) eliminates dead experts ($\mathbf{0.0}$), slashes peak load to $\mathbf{2.78\times}$ (Top-1, vs.\ $4.97\times$ Welch and $4.75\times$ Random) and $\mathbf{2.15\times}$ (Top-2, vs.\ $4.11\times$ Welch), elevates normalized load entropy from $0.9584 \to \mathbf{0.9814}$ (Top-1) and $0.9707 \to \mathbf{0.9916}$ (Top-2), and simultaneously improves Top-1 margin ($0.0286$ vs.\ $0.0281$) and perturbation stability ($0.791$ vs.\ $0.778$).
 
 % PHASE2_SUITE_C_TABLE_START
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
-\caption{Suite~C overcomplete MoE router benchmarks on real anisotropic \texttt{Qwen2.5-0.5B} and \texttt{Qwen2.5-1.5B} L12 hidden states (mean across 3 seeds). Uncalibrated anisotropic routing spikes peak load up to $15.85\times$; train-only Sinkhorn bias calibration slashes peak load $2.0\times\text{--}2.6\times$ below symmetric Welch while raising entropy, margin, and noise stability.}
+\caption{Suite~C overcomplete MoE router benchmarks on real anisotropic \texttt{Qwen2.5-0.5B} and \texttt{Qwen2.5-1.5B} L12 hidden states (mean across 3 seeds). Uncalibrated anisotropic routing spikes peak load up to $15.85\times$; train-only Sinkhorn bias calibration slashes peak load $2.0\times$--$2.6\times$ below symmetric Welch while raising entropy, margin, and noise stability.}
 \label{tab:suite-c}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -427,16 +428,17 @@ $E=512, d=256$, Top-2     & \texttt{sigma\_cone\_uncal}        & $0.1865$ & $\ma
 \end{table}
 % PHASE2_SUITE_C_TABLE_END
 
+\clearpage
 % ============================================================================
 \section{Honest Regime Boundaries \& Negative Controls}
 % ============================================================================
 
 \begin{jdcallout}{Honest Regime-Boundary Summary (When ReLU-Cone Wins vs.\ Fails)}
 \begin{enumerate}
-  \item \textbf{Unconditional win ($k=1$ routing, non-negative $k$-sparse superposition, mutually exclusive antipodal concepts):} One-sided and $(a,b)$-avoiding codes beat symmetric Welch by $2.00\times\text{--}5.55\times$ in LP capacity and $+15.5\text{ to }+25.3\text{ pp}$ in $k=3$ exact support recovery.
+  \item \textbf{Unconditional win ($k=1$ routing, non-negative $k$-sparse superposition, mutually exclusive antipodal concepts):} One-sided and $(a,b)$-avoiding codes beat symmetric Welch by $2.00\times$--$5.55\times$ in LP capacity and $+15.5$ to $+25.3\text{ pp}$ in $k=3$ exact support recovery.
   \item \textbf{Antipodal $k \ge 2$ boundary:} Pure one-sided packing ($s^- = 1$) fails on unrestricted co-active antipodal pairs ($0.9865$ vs.\ $1.0000$ mutex on the $d=32$ cross-polytope). Either cap $s^-$ (\texttt{asym\_s\_bound}) or restrict $[-1, a]$ to mutually exclusive pairs (\texttt{avoid\_ab}).
-  \item \textbf{Real LLM anisotropy wall on SAEs:} Symmetric Welch regularization degrades blind FVU relative to unregularized random initialization, while isotropic cones leave coherence/anisotropy mismatch. \texttt{SigmaCone-Init + AsymCone-Reg} beats both \texttt{Random} and \texttt{SymWelch} while preserving $0$ duplicate pairs; by contrast, unregularized \texttt{DataSample}/\texttt{KMeans} obtain lower raw FVU only by tolerating $17.5\%\text{--}18.3\%$ dead latents and $261\text{--}404$ near-duplicate atoms ($s^+ \ge 0.96$).
-  \item \textbf{Real LLM anisotropy wall on MoE routers:} Uncalibrated one-sided or $\Sigma$-warped router keys suffer peak-load spikes ($5.60\times\text{--}7.24\times$) on skewed token streams and \emph{must} be paired with train-only Sinkhorn/bias calibration to achieve $2.10\times\text{--}2.78\times$ peak load with $0$ dead experts.
+  \item \textbf{Real LLM anisotropy wall on SAEs:} Symmetric Welch regularization degrades blind FVU relative to unregularized random initialization, while isotropic cones leave coherence/anisotropy mismatch. \texttt{SigmaCone-Init + AsymCone-Reg} stabilizes $16\times$ training and cuts JumpReLU dead latents up to $32.8\times$ while preserving $0$ duplicate pairs; by contrast, unregularized \texttt{DataSample}/\texttt{KMeans} obtain lower raw \texttt{BatchTopK} FVU only by tolerating up to $94.1\%$ dead latents and $33{,}231$--$180{,}612$ near-duplicate atom pairs ($s^+ \ge 0.96$).
+  \item \textbf{Real LLM anisotropy wall on MoE routers:} Uncalibrated one-sided or $\Sigma$-warped router keys suffer peak-load spikes ($5.60\times$--$15.85\times$) on skewed token streams and \emph{must} be paired with train-only Sinkhorn/bias calibration to achieve $1.75\times$--$2.96\times$ peak load.
   \item \textbf{Isotropic $\mathcal{N}(0,I)$ safety control:} Under isotropic data, Ledoit--Wolf shrinkage ($\alpha \to 1$) collapses \texttt{SigmaCone-Init} exactly onto \texttt{IsoCone} ($|\Delta\text{FVU}| = 0.00000$).
 \end{enumerate}
 \end{jdcallout}

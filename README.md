@@ -1,6 +1,27 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+    <img alt="ReLU-Cone Packing Hero Banner" src="assets/hero-light.svg" width="100%" />
+  </picture>
+</p>
+
+[![CI](https://github.com/inSeas0n/relu-cone-packing/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/relu-cone-packing/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/Code-MIT-1a73e8.svg)](LICENSE)
+[![Data: CC0-1.0](https://img.shields.io/badge/Proofs%20%26%20Data-CC0--1.0-188038.svg)](LICENSE-DATA-CC0)
+[![Monograph: CC-BY-4.0](https://img.shields.io/badge/Monograph-CC--BY--4.0-7c3aed.svg)](LICENSE-DOCS-CC-BY-4.0)
+
 # ReLU-Cone: Asymmetric One-Sided & `(a,b)`-Avoiding Spherical Packing for Sparse Autoencoders, MoE Routers & Superposition Capacity
 
 **ReLU-Cone** closes the mathematical and systems gap between **symmetric Welch/Gerzon line packing** ($`\max_{i \neq j} \lvert \langle u_i, u_j \rangle \rvert \le \mu`$) and **asymmetric one-sided / `(a,b)`-avoiding spherical packing** ([arXiv:2611.08709](https://arxiv.org/abs/2611.08709), $`\langle u_i, u_j \rangle \in [-1, a] \cup [b, s^+]`$) for non-negative sparse neural layers (`ReLU` / `JumpReLU` / `BatchTopK` Sparse Autoencoders, noisy Hopfield/SDM associative memory, and overcomplete `Top-k` Mixture-of-Experts routers).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/benchmarks-light.svg" />
+    <img alt="ReLU-Cone LP Headroom and Sealed Blind-Holdout Benchmarks" src="assets/benchmarks-light.svg" width="100%" />
+  </picture>
+</p>
 
 It ships a **three-pillar formally verified and bare-metal benchmarked stack**:
 1. **Pillar I (Formal Certification):** Standalone pure `Init`-only Lean 4.37.0 proof tower (**36 audited theorems** across 4 modules, `0` Mathlib, `0` Std, `0 sorryAx`, `0 native_decide`, `0 grind`) + **6/6 failing adversarial negative controls** (`rc = 1`) + Z3 `QF_NRA` / SymPy verifier reproducing all three Section 9 benchmarks (`47104`, `11178`, `2025`) of `arXiv:2611.08709` + **6 zero-axiom Lean-certified finite `(a,b)`-avoiding codes** (`d = 8..32`) beating symmetric Delsarte LP ceilings by **`1.20x–2.00x`**.

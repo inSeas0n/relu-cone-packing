@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.37.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Sync Python 3.14 environment
+        run: uv sync --python 3.14
+      - name: Build and run C++20 cross-ISA parity tests
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DRELU_CONE_BUILD_TESTS=ON -DRELU_CONE_BUILD_PYTHON=OFF
+          cmake --build build -j
+          ctest --test-dir build --output-on-failure -V
+      - name: Lint, typecheck, and pytest
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+        run: |
+          uv run --no-sync ruff format --check .
+          uv run --no-sync ruff check .
+          uv run --no-sync ty check .
+          uv run --no-sync pytest -q
+      - name: Run master read-only verifier (Lean + neg + Z3 + parity + holdouts + SHA256 + dirty=0)
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+          OMP_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+        run: uv run --no-sync python scripts/verify_all.py

@@ -3,15 +3,60 @@
 // Verifies <= 1e-6 float32 parity and 0 exact support mismatches across normal,
 // non-multiple dimensions, antipodal, collinear, and near-zero extremes.
 
+#include <algorithm>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <vector>
 
+#if defined(_MSC_VER)
+#include <immintrin.h>
+#include <intrin.h>
+#endif
+
 #include "relu_cone/isa_dispatch.hpp"
 
 namespace {
+
+bool cpu_has_avx2() {
+#if defined(_MSC_VER)
+    int info[4] = {0, 0, 0, 0};
+    __cpuid(info, 0);
+    if (info[0] < 7) return false;
+    __cpuid(info, 1);
+    const bool osxsave = (info[2] & (1 << 27)) != 0;
+    if (!osxsave) return false;
+    const unsigned long long xcr0 = _xgetbv(0);
+    if ((xcr0 & 0x6ULL) != 0x6ULL) return false;
+    __cpuidex(info, 7, 0);
+    return (info[1] & (1 << 5)) != 0;
+#elif defined(__GNUC__) || defined(__clang__)
+    return __builtin_cpu_supports("avx2");
+#else
+    return false;
+#endif
+}
+
+bool cpu_has_avx512f() {
+#if defined(_MSC_VER)
+    int info[4] = {0, 0, 0, 0};
+    __cpuid(info, 0);
+    if (info[0] < 7) return false;
+    __cpuid(info, 1);
+    const bool osxsave = (info[2] & (1 << 27)) != 0;
+    if (!osxsave) return false;
+    const unsigned long long xcr0 = _xgetbv(0);
+    // Check XMM, YMM, opmask, ZMM_Hi256, Hi16_ZMM OS state support
+    if ((xcr0 & 0xE6ULL) != 0xE6ULL) return false;
+    __cpuidex(info, 7, 0);
+    return (info[1] & (1 << 16)) != 0;
+#elif defined(__GNUC__) || defined(__clang__)
+    return __builtin_cpu_supports("avx512f");
+#else
+    return false;
+#endif
+}
 
 // Deterministic SplitMix64 PRNG for zero-dependency reproducible vectors
 struct Rng {
@@ -39,7 +84,7 @@ void normalize_rows(std::vector<float>& M, int n, int d) {
     }
 }
 
-bool test_jumprelu_and_topk_100k_parity() {
+bool test_jumprelu_and_topk_100k_parity(bool run_avx2, bool run_avx512) {
     // 100,000 input vectors across odd non-multiple dimension d = 37, n_lat = 64, k = 8
     // Includes antipodal, collinear, near-zero, and negative extreme rows!
     constexpr int kNVec = 100000;
@@ -123,31 +168,47 @@ bool test_jumprelu_and_topk_100k_parity() {
         const float* x_ptr = X.data() + static_cast<size_t>(offset) * kDim;
 
         relu_cone::jumprelu_encode_scalar(x_ptr, W.data(), b.data(), theta.data(), z_sc.data(), m_sc.data(), cur, kNLat, kDim);
-        relu_cone::jumprelu_encode_avx2(x_ptr, W.data(), b.data(), theta.data(), z_a2.data(), m_a2.data(), cur, kNLat, kDim);
-        relu_cone::jumprelu_encode_avx512(x_ptr, W.data(), b.data(), theta.data(), z_a5.data(), m_a5.data(), cur, kNLat, kDim);
+        if (run_avx2) {
+            relu_cone::jumprelu_encode_avx2(x_ptr, W.data(), b.data(), theta.data(), z_a2.data(), m_a2.data(), cur, kNLat, kDim);
+        }
+        if (run_avx512) {
+            relu_cone::jumprelu_encode_avx512(x_ptr, W.data(), b.data(), theta.data(), z_a5.data(), m_a5.data(), cur, kNLat, kDim);
+        }
 
         const size_t n_elems = static_cast<size_t>(cur) * kNLat;
         for (size_t idx = 0; idx < n_elems; ++idx) {
-            const float e2 = std::fabs(z_sc[idx] - z_a2[idx]);
-            const float e5 = std::fabs(z_sc[idx] - z_a5[idx]);
-            if (e2 > max_err_a2) max_err_a2 = e2;
-            if (e5 > max_err_a5) max_err_a5 = e5;
-            if (m_sc[idx] != m_a2[idx]) ++mask_mismatch_a2;
-            if (m_sc[idx] != m_a5[idx]) ++mask_mismatch_a5;
+            if (run_avx2) {
+                const float e2 = std::fabs(z_sc[idx] - z_a2[idx]);
+                if (e2 > max_err_a2) max_err_a2 = e2;
+                if (m_sc[idx] != m_a2[idx]) ++mask_mismatch_a2;
+            }
+            if (run_avx512) {
+                const float e5 = std::fabs(z_sc[idx] - z_a5[idx]);
+                if (e5 > max_err_a5) max_err_a5 = e5;
+                if (m_sc[idx] != m_a5[idx]) ++mask_mismatch_a5;
+            }
         }
 
         relu_cone::topk_encode_scalar(x_ptr, W.data(), b.data(), tv_sc.data(), ti_sc.data(), cur, kNLat, kDim, kTopK);
-        relu_cone::topk_encode_avx2(x_ptr, W.data(), b.data(), tv_a2.data(), ti_a2.data(), cur, kNLat, kDim, kTopK);
-        relu_cone::topk_encode_avx512(x_ptr, W.data(), b.data(), tv_a5.data(), ti_a5.data(), cur, kNLat, kDim, kTopK);
+        if (run_avx2) {
+            relu_cone::topk_encode_avx2(x_ptr, W.data(), b.data(), tv_a2.data(), ti_a2.data(), cur, kNLat, kDim, kTopK);
+        }
+        if (run_avx512) {
+            relu_cone::topk_encode_avx512(x_ptr, W.data(), b.data(), tv_a5.data(), ti_a5.data(), cur, kNLat, kDim, kTopK);
+        }
 
         const size_t tk_elems = static_cast<size_t>(cur) * kTopK;
         for (size_t idx = 0; idx < tk_elems; ++idx) {
-            if (ti_sc[idx] != ti_a2[idx]) ++topk_mismatch_a2;
-            if (ti_sc[idx] != ti_a5[idx]) ++topk_mismatch_a5;
-            const float e2 = std::fabs(tv_sc[idx] - tv_a2[idx]);
-            const float e5 = std::fabs(tv_sc[idx] - tv_a5[idx]);
-            if (e2 > max_err_a2) max_err_a2 = e2;
-            if (e5 > max_err_a5) max_err_a5 = e5;
+            if (run_avx2) {
+                if (ti_sc[idx] != ti_a2[idx]) ++topk_mismatch_a2;
+                const float e2 = std::fabs(tv_sc[idx] - tv_a2[idx]);
+                if (e2 > max_err_a2) max_err_a2 = e2;
+            }
+            if (run_avx512) {
+                if (ti_sc[idx] != ti_a5[idx]) ++topk_mismatch_a5;
+                const float e5 = std::fabs(tv_sc[idx] - tv_a5[idx]);
+                if (e5 > max_err_a5) max_err_a5 = e5;
+            }
         }
     }
 
@@ -166,7 +227,7 @@ bool test_jumprelu_and_topk_100k_parity() {
            (topk_mismatch_a2 == 0) && (topk_mismatch_a5 == 0);
 }
 
-bool test_grad_and_gram_parity() {
+bool test_grad_and_gram_parity(bool run_avx2, bool run_avx512) {
     // Test multiple dimensions including non-multiples of 16 (d = 32, 63, 120)
     const int dims[] = {32, 63, 120};
     for (int d : dims) {
@@ -190,29 +251,34 @@ bool test_grad_and_gram_parity() {
 
         std::vector<float> g_sc(U.size()), g_a2(U.size()), g_a5(U.size());
         relu_cone::asym_cone_grad_scalar(U.data(), g_sc.data(), n, d, p);
-        relu_cone::asym_cone_grad_avx2(U.data(), g_a2.data(), n, d, p);
-        relu_cone::asym_cone_grad_avx512(U.data(), g_a5.data(), n, d, p);
+        if (run_avx2) relu_cone::asym_cone_grad_avx2(U.data(), g_a2.data(), n, d, p);
+        if (run_avx512) relu_cone::asym_cone_grad_avx512(U.data(), g_a5.data(), n, d, p);
 
         float max_e2 = 0.0f, max_e5 = 0.0f;
         for (size_t idx = 0; idx < U.size(); ++idx) {
-            max_e2 = std::max(max_e2, std::fabs(g_sc[idx] - g_a2[idx]));
-            max_e5 = std::max(max_e5, std::fabs(g_sc[idx] - g_a5[idx]));
+            if (run_avx2) max_e2 = std::max(max_e2, std::fabs(g_sc[idx] - g_a2[idx]));
+            if (run_avx512) max_e5 = std::max(max_e5, std::fabs(g_sc[idx] - g_a5[idx]));
         }
 
         auto ga_sc = relu_cone::gram_audit_scalar(U.data(), n, d, p.a_band, p.b_band, true);
-        auto ga_a2 = relu_cone::gram_audit_avx2(U.data(), n, d, p.a_band, p.b_band, true);
-        auto ga_a5 = relu_cone::gram_audit_avx512(U.data(), n, d, p.a_band, p.b_band, true);
-        const double sp_diff = std::max(
-            std::fabs(ga_sc.max_s_plus - ga_a2.max_s_plus),
-            std::fabs(ga_sc.max_s_plus - ga_a5.max_s_plus)
-        );
+        double sp_diff = 0.0;
+        bool band_ok = true;
+        if (run_avx2) {
+            auto ga_a2 = relu_cone::gram_audit_avx2(U.data(), n, d, p.a_band, p.b_band, true);
+            sp_diff = std::max(sp_diff, std::fabs(ga_sc.max_s_plus - ga_a2.max_s_plus));
+            band_ok = band_ok && (ga_sc.band_violations == ga_a2.band_violations);
+        }
+        if (run_avx512) {
+            auto ga_a5 = relu_cone::gram_audit_avx512(U.data(), n, d, p.a_band, p.b_band, true);
+            sp_diff = std::max(sp_diff, std::fabs(ga_sc.max_s_plus - ga_a5.max_s_plus));
+            band_ok = band_ok && (ga_sc.band_violations == ga_a5.band_violations);
+        }
         std::printf(
             "GRAD_GRAM_PARITY (n=%d, d=%d): grad_err_a2=%.3e grad_err_a5=%.3e "
             "s_plus_diff=%.3e band_viol=%lld\n",
             n, d, max_e2, max_e5, sp_diff, static_cast<long long>(ga_sc.band_violations)
         );
-        if (max_e2 > 1e-6f || max_e5 > 1e-6f || sp_diff > 1e-6 ||
-            ga_sc.band_violations != ga_a5.band_violations) {
+        if (max_e2 > 1e-6f || max_e5 > 1e-6f || sp_diff > 1e-6 || !band_ok) {
             return false;
         }
     }
@@ -222,12 +288,18 @@ bool test_grad_and_gram_parity() {
 }  // namespace
 
 int main() {
-    const bool ok1 = test_jumprelu_and_topk_100k_parity();
-    const bool ok2 = test_grad_and_gram_parity();
+    const bool run_avx2 = cpu_has_avx2();
+    const bool run_avx512 = cpu_has_avx512f();
+    std::printf("CPUID ISA support: avx2=%d avx512f=%d\n", run_avx2 ? 1 : 0, run_avx512 ? 1 : 0);
+    const bool ok1 = test_jumprelu_and_topk_100k_parity(run_avx2, run_avx512);
+    const bool ok2 = test_grad_and_gram_parity(run_avx2, run_avx512);
     if (!ok1 || !ok2) {
         std::fprintf(stderr, "FAIL: cross-ISA parity check failed!\n");
         return 1;
     }
-    std::printf("PASS: 100,000-vector Scalar / AVX2 / AVX-512 parity verified (0 mismatches, <= 1e-6).\n");
+    std::printf(
+        "PASS: 100,000-vector cross-ISA parity verified (avx2=%d, avx512=%d, 0 mismatches, <= 1e-6).\n",
+        run_avx2 ? 1 : 0, run_avx512 ? 1 : 0
+    );
     return 0;
 }
