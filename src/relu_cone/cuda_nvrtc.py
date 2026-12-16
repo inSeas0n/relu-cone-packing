@@ -12,6 +12,7 @@ from __future__ import annotations
 import ctypes
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -69,15 +70,17 @@ def compile_ptx_nvrtc(
     nvrtc_dir = _find_nvrtc_dir()
     dir_str = str(nvrtc_dir)
     os.environ["PATH"] = dir_str + os.pathsep + os.environ.get("PATH", "")
-    kernel32 = ctypes.WinDLL("kernel32.dll")
-    kernel32.SetDllDirectoryA.argtypes = [ctypes.c_char_p]
-    kernel32.SetDllDirectoryA.restype = ctypes.c_int
-    kernel32.SetDllDirectoryA(dir_str.encode("utf-8"))
-
-    builtins_dll = nvrtc_dir / "nvrtc-builtins64_130.dll"
-    if builtins_dll.exists():
-        ctypes.CDLL(str(builtins_dll))
-    nvrtc = ctypes.CDLL(str(nvrtc_dir / "nvrtc64_130_0.dll"))
+    if sys.platform == "win32":
+        kernel32 = ctypes.WinDLL("kernel32.dll")
+        kernel32.SetDllDirectoryA.argtypes = [ctypes.c_char_p]
+        kernel32.SetDllDirectoryA.restype = ctypes.c_int
+        kernel32.SetDllDirectoryA(dir_str.encode("utf-8"))
+        builtins_dll = nvrtc_dir / "nvrtc-builtins64_130.dll"
+        if builtins_dll.exists():
+            ctypes.CDLL(str(builtins_dll))
+        nvrtc = ctypes.CDLL(str(nvrtc_dir / "nvrtc64_130_0.dll"))
+    else:
+        nvrtc = ctypes.CDLL("libnvrtc.so")
 
     nvrtc.nvrtcCreateProgram.argtypes = [
         ctypes.POINTER(ctypes.c_void_p),
@@ -133,7 +136,9 @@ class CudaNvrtcRunner:
 
     def __init__(self, cu_path: Path = CUDA_SOURCE_PATH, arch: str = "compute_89") -> None:
         self.ptx = compile_ptx_nvrtc(cu_path, arch=arch)
-        self.cu = ctypes.WinDLL("nvcuda.dll")
+        self.cu: Any = (
+            ctypes.WinDLL("nvcuda.dll") if sys.platform == "win32" else ctypes.CDLL("libcuda.so.1")
+        )
         self._bind_driver_api()
         self._check(self.cu.cuInit(0), "cuInit")
         self.dev = ctypes.c_int(0)
