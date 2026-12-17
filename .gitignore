@@ -26,4 +26,6 @@ paper/*.toc
 *.olean
 *.ilean
 *.trace
+.lake/
+proofs/lean/.lake/
 .agents/

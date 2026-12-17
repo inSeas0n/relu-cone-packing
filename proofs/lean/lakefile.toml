@@ -1,0 +1,21 @@
+name = "relu_cone_packing"
+version = "0.1.0"
+defaultTargets = ["AsymmetricRecovery", "AvoidingDelsarteLP", "CertifiedAvoidingCatalog", "SigmaConeAndRouterBounds", "ReluConePacking", "Challenge"]
+
+[[lean_lib]]
+name = "AsymmetricRecovery"
+
+[[lean_lib]]
+name = "AvoidingDelsarteLP"
+
+[[lean_lib]]
+name = "CertifiedAvoidingCatalog"
+
+[[lean_lib]]
+name = "SigmaConeAndRouterBounds"
+
+[[lean_lib]]
+name = "ReluConePacking"
+
+[[lean_lib]]
+name = "Challenge"

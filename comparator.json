@@ -1,0 +1,68 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "ReluConePacking",
+  "theorem_names": [
+    "ReLUCone.AsymmetricRecovery.jumprelu_asymmetric_recovery",
+    "ReLUCone.AsymmetricRecovery.jumprelu_k1_sminus_free",
+    "ReLUCone.AsymmetricRecovery.avoiding_antipodal_recovery",
+    "ReLUCone.AsymmetricRecovery.welch_bound_gram",
+    "ReLUCone.AsymmetricRecovery.welch_sym_cardinality_ceiling",
+    "ReLUCone.AsymmetricRecovery.cross_polytope_universal",
+    "ReLUCone.AsymmetricRecovery.simplex_universal",
+    "ReLUCone.AsymmetricRecovery.relu_cone_dominates_welch_witnesses",
+    "ReLUCone.AvoidingDelsarteLP.delsarte_avoiding_lp_sound",
+    "ReLUCone.AvoidingDelsarteLP.odd_avoiding_kernel_nonpos",
+    "ReLUCone.AvoidingDelsarteLP.cert_d8_s1_4_le_48",
+    "ReLUCone.AvoidingDelsarteLP.cert_d16_s1_5_le_173",
+    "ReLUCone.AvoidingDelsarteLP.cert_d22_arxiv_le_2025",
+    "ReLUCone.AvoidingDelsarteLP.cert_d23_arxiv_le_11178",
+    "ReLUCone.AvoidingDelsarteLP.certified_avoiding_upper_bounds",
+    "ReLUCone.AvoidingDelsarteLP.mub16Code64_certified",
+    "ReLUCone.SigmaConeAndRouterBounds.cauchy_schwarz_fin",
+    "ReLUCone.SigmaConeAndRouterBounds.moe_top1_margin_bound",
+    "ReLUCone.SigmaConeAndRouterBounds.moe_top1_exact_routing",
+    "ReLUCone.SigmaConeAndRouterBounds.tempered_sigma_warp_coherence_bound",
+    "ReLUCone.SigmaConeAndRouterBounds.tempered_sigma_warp_gamma_zero",
+    "ReLUCone.SigmaConeAndRouterBounds.tempered_sigma_warp_sharpness_2d",
+    "ReLUCone.CertifiedAvoidingCatalog.cert_d8_n24_s1_4",
+    "ReLUCone.CertifiedAvoidingCatalog.cert_d8_n240_e8roots",
+    "ReLUCone.CertifiedAvoidingCatalog.cert_d12_n36_s1_5",
+    "ReLUCone.CertifiedAvoidingCatalog.cert_d16_n56_s1_5",
+    "ReLUCone.CertifiedAvoidingCatalog.cert_d24_n84_s1_6",
+    "ReLUCone.CertifiedAvoidingCatalog.cert_d32_n112_s1_7"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "proofs/lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "proofs/lean/Challenge.lean",
+  "comparator_hash": "6b8e48ac98983b9866cc62b8e10ca772376fcad03335789394c860ab01875520",
+  "file_sha256": {
+    "proofs/lean/Challenge.lean": "027def3046ddc3bd23327db2d982ff337d616eca43e48dc027776b3062215194",
+    "proofs/lean/ReluConePacking.lean": "6fba218616d646b8fcf830593f54cbf0b65bf76c2bb0fa16e34c087d37d6ca3e",
+    "proofs/lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "proofs/lean/lakefile.toml": "f94e5847757162b4c31c64d55876c8f2b3577140063bc4a2fa55625eb9ff6aee",
+    "proofs/lean/lake-manifest.json": "7d014b893c852eb657c4c1b7c7fbce6c147bcbe0e287ae2f6eea4af65dad41b5"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 28,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide; 7 zero-axiom, 21 <= {propext, Classical.choice, Quot.sound}); full NDJSON export of all 28 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo relu-cone-packing --paranoid --palomar-ready --pretty"
+  }
+}
