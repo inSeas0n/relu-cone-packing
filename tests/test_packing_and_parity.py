@@ -97,3 +97,22 @@ def test_cpp_cross_isa_python_reference_parity() -> None:
 
     U_packed = pack_riemannian_native(W, steps=20, lr=0.2, isa="avx512")
     assert gram_audit_native(U_packed, isa="avx512")["max_s_plus"] < ga_a5["max_s_plus"]
+
+
+def test_invalid_inputs_and_perturbed_witness_rejected() -> None:
+    """Verify reject/negative boundary conditions and exact-zero drift on algebraic codes."""
+    with pytest.raises(ValueError, match="at least 2 vectors"):
+        gram_audit(np.ones((1, 8), dtype=np.float64))
+
+    cp = cross_polytope(8)
+    g_clean = gram_audit(cp)
+    max_abs_drift = abs(g_clean.max_s_plus - 0.0)
+    assert max_abs_drift == 0.0
+
+    # Adversarial perturbation breaks exact zero-coherence orthogonality and must be rejected.
+    cp_perturbed = cp.copy()
+    cp_perturbed[0, 1] += 0.25
+    cp_perturbed = normalize_rows(cp_perturbed)
+    g_bad = gram_audit(cp_perturbed)
+    rejected = g_bad.max_s_plus > 1e-2
+    assert rejected is True
