@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import numpy as np
 import pytest
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 from relu_cone.cuda_nvrtc import audit_cuda_source
 from relu_cone.native import (
@@ -116,3 +121,51 @@ def test_invalid_inputs_and_perturbed_witness_rejected() -> None:
     g_bad = gram_audit(cp_perturbed)
     rejected = g_bad.max_s_plus > 1e-2
     assert rejected is True
+
+
+def _lean_cross_polytope_spec_accepts(u: np.ndarray, s_plus_bound: float) -> bool:
+    """Lean `AsymmetricRecovery.cross_polytope_universal` / `simplex_universal` upper-coherence predicate."""
+    gram = u @ u.T
+    off_diag = gram[~np.eye(u.shape[0], dtype=bool)]
+    return bool(float(np.max(off_diag)) <= s_plus_bound + 1e-12)
+
+
+def _assert_packing_model_reference_parity(
+    cases: list[tuple[str, np.ndarray, float, bool]],
+    reference_max_s_plus: Callable[[np.ndarray], float],
+) -> None:
+    for case_id, u, bound, expected_accept in cases:
+        lean_ok = _lean_cross_polytope_spec_accepts(u, bound)
+        assert lean_ok is expected_accept, f"Lean model mismatch on {case_id}"
+        ref_val = float(reference_max_s_plus(u))
+        ref_ok = ref_val <= bound + 1e-12
+        if ref_ok != lean_ok:
+            raise AssertionError(
+                f"Diffo packing parity mismatch on {case_id}: lean={lean_ok} != reference={ref_ok} (s+={ref_val})"
+            )
+
+
+def test_lean_model_vs_reference_accept_reject_and_planted_mutant_negative_control() -> None:
+    """Verify Lean algebraic-code model vs `gram_audit` reference parity and fail-closed mutant rejection."""
+    cp = cross_polytope(8)
+    sx = regular_simplex(8)
+    cp_bad = cp.copy()
+    cp_bad[0, 1] += 0.25
+    cp_bad = normalize_rows(cp_bad)
+
+    cases: list[tuple[str, np.ndarray, float, bool]] = [
+        ("accept_cross_polytope_d8", cp, 0.0, True),
+        ("accept_regular_simplex_d8", sx, -1.0 / 8.0, True),
+        ("reject_perturbed_cross_polytope", cp_bad, 0.0, False),
+    ]
+
+    _assert_packing_model_reference_parity(cases, lambda u: gram_audit(u).max_s_plus)
+
+    # Planted mutant: defective reference using min(off-diag) instead of max(off-diag) MUST fail closed.
+    def _mutant_min_coherence_reference(u: np.ndarray) -> float:
+        gram = u @ u.T
+        off_diag = gram[~np.eye(u.shape[0], dtype=bool)]
+        return float(np.min(off_diag))
+
+    with pytest.raises(AssertionError, match="reject_perturbed_cross_polytope"):
+        _assert_packing_model_reference_parity(cases, _mutant_min_coherence_reference)
