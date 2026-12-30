@@ -39,9 +39,13 @@ def _assert_jumprelu_parity(
     reference_mask: np.ndarray,
 ) -> None:
     if int(np.sum(lean_mask != reference_mask)) != 0:
-        raise AssertionError("Diffo JumpReLU mask mismatch between Lean model and reference implementation")
+        raise AssertionError(
+            "Diffo JumpReLU mask mismatch between Lean model and reference implementation"
+        )
     if float(np.max(np.abs(lean_z - reference_z))) > 1e-6:
-        raise AssertionError("Diffo JumpReLU activation mismatch between Lean model and reference implementation")
+        raise AssertionError(
+            "Diffo JumpReLU activation mismatch between Lean model and reference implementation"
+        )
 
 
 def test_zero_header_cuda_static_contract() -> None:

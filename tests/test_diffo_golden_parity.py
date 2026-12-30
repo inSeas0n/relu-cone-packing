@@ -78,17 +78,19 @@ def _load_lean_certified_catalog() -> list[dict[str, Any]]:
         def_name = m.group(1)
         dim, shift, a_mag, a_d, b_mag, b_d, s_mag, s_d = (int(m.group(i)) for i in range(2, 10))
         raw = _parse_lean_shifted_code(src, def_name)
-        specs.append({
-            "id": def_name.removeprefix("code_"),
-            "def_name": def_name,
-            "raw": raw,
-            "dim": dim,
-            "shift": shift,
-            "a": -Fraction(a_mag, a_d),
-            "b": -Fraction(b_mag, b_d),
-            "s": Fraction(s_mag, s_d),
-            "lean_params": (dim, shift, a_mag, a_d, b_mag, b_d, s_mag, s_d),
-        })
+        specs.append(
+            {
+                "id": def_name.removeprefix("code_"),
+                "def_name": def_name,
+                "raw": raw,
+                "dim": dim,
+                "shift": shift,
+                "a": -Fraction(a_mag, a_d),
+                "b": -Fraction(b_mag, b_d),
+                "s": Fraction(s_mag, s_d),
+                "lean_params": (dim, shift, a_mag, a_d, b_mag, b_d, s_mag, s_d),
+            }
+        )
     return specs
 
 
@@ -181,7 +183,9 @@ def _eval_lean_batch_live(lean_snippet: str) -> list[str]:
         encoding="utf-8",
         check=False,
     )
-    assert proc.returncode == 0, f"Live Lean evaluation failed (rc={proc.returncode}): {proc.stderr}"
+    assert proc.returncode == 0, (
+        f"Live Lean evaluation failed (rc={proc.returncode}): {proc.stderr}"
+    )
     return [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
 
 
@@ -221,19 +225,21 @@ def _assert_code_parity(
 
 def test_live_lean_eval_vs_cpu_reference_accept_and_reject_parity() -> None:
     """Run live Lean 4.37.0 `#eval` on accept & reject codes and verify exact parity with `gram_audit`."""
-    lean_snippet = "\n".join([
-        "import CertifiedAvoidingCatalog",
-        "import AvoidingDelsarteLP",
-        "open ReLUCone.CertifiedAvoidingCatalog",
-        "open ReLUCone.AvoidingDelsarteLP",
-        "#eval checkShiftedCode code_d8_n24_s1_4 8 850 1 1 1 2 1 4",
-        "#eval checkShiftedCode (code_d8_n24_s1_4.set 0 [1600, 1600, 850, 850, 850, 850, 850, 850]) 8 850 1 1 1 2 1 4",
-        "#eval checkShiftedCode [[1, 0, 1, 1], [1, 2, 1, 1], [2, 1, 1, 1], [0, 1, 1, 1]] 4 1 1 1 1 2 1 4",
-        "#eval checkShiftedCode [[2, 1, 1, 1], [2, 1, 1, 1]] 4 1 1 1 1 2 1 4",
-        "#eval checkShiftedCode [[2, 2, 1, 1], [0, 1, 1, 1]] 4 1 1 1 1 2 1 4",
-        "#eval checkAvoidingCode mub16Code64 16 (-1) 1 (-1) 4 1 4",
-        "#eval checkAvoidingCode (mub16Code64.set 0 [3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) 16 (-1) 1 (-1) 4 1 4",
-    ])
+    lean_snippet = "\n".join(
+        [
+            "import CertifiedAvoidingCatalog",
+            "import AvoidingDelsarteLP",
+            "open ReLUCone.CertifiedAvoidingCatalog",
+            "open ReLUCone.AvoidingDelsarteLP",
+            "#eval checkShiftedCode code_d8_n24_s1_4 8 850 1 1 1 2 1 4",
+            "#eval checkShiftedCode (code_d8_n24_s1_4.set 0 [1600, 1600, 850, 850, 850, 850, 850, 850]) 8 850 1 1 1 2 1 4",
+            "#eval checkShiftedCode [[1, 0, 1, 1], [1, 2, 1, 1], [2, 1, 1, 1], [0, 1, 1, 1]] 4 1 1 1 1 2 1 4",
+            "#eval checkShiftedCode [[2, 1, 1, 1], [2, 1, 1, 1]] 4 1 1 1 1 2 1 4",
+            "#eval checkShiftedCode [[2, 2, 1, 1], [0, 1, 1, 1]] 4 1 1 1 1 2 1 4",
+            "#eval checkAvoidingCode mub16Code64 16 (-1) 1 (-1) 4 1 4",
+            "#eval checkAvoidingCode (mub16Code64.set 0 [3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) 16 (-1) 1 (-1) 4 1 4",
+        ]
+    )
     lean_lines = _eval_lean_batch_live(lean_snippet)
     assert len(lean_lines) == 7
     lean_verdicts = [ln == "true" for ln in lean_lines]
@@ -337,29 +343,33 @@ def test_all_six_lean_catalog_codes_lp_ceilings_and_sigma_warp_parity() -> None:
         assert len(spec["raw"]) == int(entry["n"])
         assert spec["dim"] == int(entry["d"])
 
-        cases.append({
-            "case_id": f"accept_{spec['id']}",
-            "lean_expected_ok": True,
-            "raw": spec["raw"],
-            "shift": spec["shift"],
-            "a": float(spec["a"]),
-            "b": float(spec["b"]),
-            "s": float(spec["s"]),
-        })
+        cases.append(
+            {
+                "case_id": f"accept_{spec['id']}",
+                "lean_expected_ok": True,
+                "raw": spec["raw"],
+                "shift": spec["shift"],
+                "a": float(spec["a"]),
+                "b": float(spec["b"]),
+                "s": float(spec["s"]),
+            }
+        )
 
         # Construct a deterministic reject counterexample by duplicating row 0 -> cos = +1 > s
         dup_raw = [list(r) for r in spec["raw"]]
         dup_raw[1] = list(dup_raw[0])
         assert _lean_check_shifted_code_model(dup_raw, *spec["lean_params"]) is False
-        cases.append({
-            "case_id": f"reject_{spec['id']}_dup_row",
-            "lean_expected_ok": False,
-            "raw": dup_raw,
-            "shift": spec["shift"],
-            "a": float(spec["a"]),
-            "b": float(spec["b"]),
-            "s": float(spec["s"]),
-        })
+        cases.append(
+            {
+                "case_id": f"reject_{spec['id']}_dup_row",
+                "lean_expected_ok": False,
+                "raw": dup_raw,
+                "shift": spec["shift"],
+                "a": float(spec["a"]),
+                "b": float(spec["b"]),
+                "s": float(spec["s"]),
+            }
+        )
 
     _assert_code_parity(
         cases,
@@ -367,7 +377,9 @@ def test_all_six_lean_catalog_codes_lp_ceilings_and_sigma_warp_parity() -> None:
     )
 
     # AvoidingDelsarteLP Lean rational ceilings vs solve_delsarte_lp reference
-    lean_lp_targets: list[tuple[int, float, Literal["one_sided", "avoiding"], float | None, float | None, int]] = [
+    lean_lp_targets: list[
+        tuple[int, float, Literal["one_sided", "avoiding"], float | None, float | None, int]
+    ] = [
         (8, 0.0, "one_sided", None, None, 16),
         (16, 0.0, "one_sided", None, None, 32),
         (8, 0.25, "avoiding", -1.0, -0.5, 48),
