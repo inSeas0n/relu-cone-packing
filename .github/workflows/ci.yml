@@ -23,6 +23,13 @@ jobs:
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DRELU_CONE_BUILD_TESTS=ON -DRELU_CONE_BUILD_PYTHON=OFF
           cmake --build build -j
           ctest --test-dir build --output-on-failure -V
+      - name: Verify Lean 4.37.0 Lake package and Palomar Challenge.lean
+        env:
+          ELAN_NO_UPDATE: "1"
+        run: |
+          cd proofs/lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
       - name: Lint, typecheck, and pytest
         env:
           CUDA_VISIBLE_DEVICES: "-1"
@@ -38,10 +45,3 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
           MKL_NUM_THREADS: "1"
         run: uv run --no-sync python scripts/verify_all.py
-      - name: Verify Lean 4.37.0 Lake package and Palomar Challenge.lean
-        env:
-          ELAN_NO_UPDATE: "1"
-        run: |
-          cd proofs/lean
-          lake build
-          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
